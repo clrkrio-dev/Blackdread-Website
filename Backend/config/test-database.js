@@ -4,16 +4,28 @@ async function testDatabase() {
   try {
     await prisma.$connect();
 
-    console.log("PostgreSQL connection successful!");
+    console.log("BLACKDREAD DATABASE CONNECTED!");
 
-    const users = await prisma.user.count();
-    const products = await prisma.product.count();
+    const results = {
+      users: await prisma.user.count(),
+      products: await prisma.product.count(),
+      variants: await prisma.productVariant.count(),
+      addresses: await prisma.address.count(),
+      carts: await prisma.cart.count(),
+      cartItems: await prisma.cartItem.count(),
+      orders: await prisma.order.count(),
+      orderItems: await prisma.orderItem.count(),
+      payments: await prisma.payment.count(),
+      inventoryMovements:
+        await prisma.inventoryMovement.count(),
+      webhookEvents:
+        await prisma.paymentWebhookEvent.count(),
+    };
 
-    console.log("Users:", users);
-    console.log("Products:", products);
+    console.table(results);
 
   } catch (error) {
-    console.error("Database connection failed:", error);
+    console.error("DATABASE ERROR:", error);
     process.exitCode = 1;
 
   } finally {
