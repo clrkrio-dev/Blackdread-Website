@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import Notice from '../components/Notice/Notice';
 import LandingHeader from '../components/LandingHeader/LandingHeader';
 import LandingHero from '../components/LandingHero/LandingHero';
 import Marquee from '../components/Marquee/Marquee';
@@ -25,7 +24,6 @@ export default function Landing() {
 
   return (
     <div id="top" ref={pageRef}>
-      <Notice />
       <LandingHeader />
       <main>
         <LandingHero />

@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react';
-import Notice from '../Notice/Notice';
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
 import { useCart } from '../../hooks/useCart';
 import { useInert } from '../../hooks/useInert';
 
-// The shared chrome (notice bar, header, footer) for the dashboard and the
+// The shared chrome (header, footer) for the dashboard and the
 // separate shop / details / about pages, so each page file only renders its
 // own section. Also handles the bag-is-open inert state and starting at the top.
 export default function PageShell({ children }) {
@@ -21,7 +20,6 @@ export default function PageShell({ children }) {
 
   return (
     <div id="top" ref={pageRef}>
-      <Notice />
       <Header />
       <main>{children}</main>
       <Footer />
