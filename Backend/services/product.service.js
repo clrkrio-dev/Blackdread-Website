@@ -1,6 +1,6 @@
 import prisma from "../config/database.js";
 
-import { Prisma } from "../generated/prisma/client.js";
+import { Prisma } from "../src/generated/prisma/client.ts";
 
 export async function createProduct(data) {
   return prisma.$transaction(async (tx) => {

@@ -11,10 +11,10 @@ const normalizeEmail = (email) => email.trim().toLowerCase();
 
 export function toPublicUser(user) {
   if (!user) return null;
-  return { id: user.id, name: user.name, email: user.email };
+  return { id: user.id, name: user.name, email: user.email, role: user.role ?? 'CUSTOMER' };
 }
 
-export async function createUser({ name, email, password }) {
+export async function createUser({ name, email, password, role = 'CUSTOMER' }) {
   const normalized = normalizeEmail(email);
   if (byEmail.has(normalized)) return null;
 
@@ -23,6 +23,7 @@ export async function createUser({ name, email, password }) {
     name: (name || normalized.split('@')[0]).trim(),
     email: normalized,
     passwordHash: await bcrypt.hash(password, 12),
+    role,
     createdAt: new Date().toISOString(),
   };
   byEmail.set(normalized, user);

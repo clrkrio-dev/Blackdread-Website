@@ -1,4 +1,4 @@
-export default function errorHandler(err, req, res, next) {
+export default function errorHandler(err, req, res, _next) {
   console.error(err);
 
   if (err.code === "P2002") {
@@ -23,8 +23,11 @@ export default function errorHandler(err, req, res, next) {
     });
   }
 
-  res.status(500).json({
+  const status = err.statusCode || err.status || 500;
+  const message = status < 500 ? err.message : "Internal server error.";
+
+  res.status(status).json({
     success: false,
-    message: "Internal server error.",
+    message,
   });
 }
