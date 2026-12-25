@@ -1,22 +1,36 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Brand from '../Brand/Brand';
 import { NAV } from '../../data/site';
 import { useCart } from '../../hooks/useCart';
+import { useAuth } from '../../hooks/useAuth';
 import './Header.css';
 
 export default function Header() {
   const { count, openBag } = useCart();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = async () => {
+    await logout();
+    navigate('/');
+  };
 
   return (
     <header className="bar">
       <div className="wrap bar-in">
         <Brand />
         <nav className="nav" aria-label="Main">
-          {NAV.map((link) => (
-            <Link key={link.href} to={link.href}>
-              {link.label}
-            </Link>
-          ))}
+          {NAV.map((link) =>
+            link.href === '/login' && user ? (
+              <button key={link.href} type="button" className="nav-logout" onClick={onLogout}>
+                Log out
+              </button>
+            ) : (
+              <Link key={link.href} to={link.href}>
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
         <button
           type="button"

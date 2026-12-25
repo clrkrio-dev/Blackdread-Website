@@ -1,0 +1,23 @@
+/* Shop-by-category tiles on the landing page. Stage and type mirror the
+   shop product cards, so the tiles look like part of the same store. */
+.landing-cat-meta { color: var(--dim); padding-bottom: 8px; }
+.landing-cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.landing-cat-tile { display: flex; flex-direction: column; gap: 14px; min-width: 0; text-decoration: none; }
+.landing-cat-stage {
+  position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi) 0%, #1a1a1a 60%, var(--stage-lo) 100%);
+  border: 1px solid var(--line);
+}
+.landing-cat-tile:hover .garment, .landing-cat-tile:focus-visible .garment { transform: translateY(-6px) scale(1.025); }
+.landing-cat-tile .garment { transition: transform .3s; }
+.landing-cat-row { display: flex; align-items: baseline; gap: 10px; }
+.landing-cat-name {
+  font-family: var(--font-display); font-stretch: 62%; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1;
+}
+.landing-cat-arrow { margin-left: auto; font-size: 1.3rem; transition: transform .2s; }
+.landing-cat-tile:hover .landing-cat-arrow { transform: translateX(6px); }
+
+@media (max-width: 960px) {
+  .landing-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

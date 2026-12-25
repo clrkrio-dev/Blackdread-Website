@@ -6,11 +6,11 @@
 .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 
 .nav { display: flex; gap: clamp(14px, 3vw, 34px); }
-.nav a {
+.nav a, .nav .nav-logout {
   padding: 10px 2px; color: var(--dim); transition: color .2s;
   font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
 }
-.nav a:hover { color: var(--ink); }
+.nav a:hover, .nav .nav-logout:hover { color: var(--ink); }
 
 .cart-btn {
   display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--ink);

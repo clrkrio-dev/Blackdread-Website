@@ -17,6 +17,14 @@ export const NAV = [
   { label: 'Login', href: '/login' },
 ];
 
+// Social/contact links for the footers, shown in a horizontal row.
+// Placeholder hrefs for now — replace them with the real profiles/address.
+export const SOCIALS = [
+  { label: 'Instagram', href: '#' },
+  { label: 'Facebook', href: '#' },
+  { label: 'Contact', href: '#' },
+];
+
 export const SPECS = [
   {
     word: '280',

@@ -1,4 +1,5 @@
-/* Login page, using the same tokens, panel, borders and mono labels as the rest of the site. */
+/* Login / register pages, using the same tokens, panel, borders and mono
+   labels as the rest of the site. */
 .login-meta { color: var(--dim); padding-bottom: 8px; }
 
 .login-form {
@@ -29,6 +30,8 @@
 .login-note { border: 1px solid var(--line); padding: 12px 14px; color: var(--ink); font-size: .74rem; }
 .login-submit { align-self: flex-start; }
 .login-help { font-size: .72rem; }
+.login-help a { color: var(--ink); }
+.login-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 600px) {
   .login-submit { align-self: stretch; }

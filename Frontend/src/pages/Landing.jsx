@@ -1,15 +1,18 @@
 import { useEffect, useRef } from 'react';
 import LandingHeader from '../components/LandingHeader/LandingHeader';
 import LandingHero from '../components/LandingHero/LandingHero';
+import LandingHighlights from '../components/LandingHighlights/LandingHighlights';
 import Marquee from '../components/Marquee/Marquee';
-import FeaturedShop from '../components/FeaturedShop/FeaturedShop';
+import LandingCategories from '../components/LandingCategories/LandingCategories';
+import LandingManifesto from '../components/LandingManifesto/LandingManifesto';
 import LandingFooter from '../components/LandingFooter/LandingFooter';
 import { useCart } from '../hooks/useCart';
 import { useInert } from '../hooks/useInert';
 
-// The landing page (/). It only composes the landing pieces — each one lives
-// in its own file under components/ (LandingHeader, LandingHero, FeaturedShop,
-// LandingFooter), styled to align with the main dashboard it leads into.
+// The landing page (/), laid out like a fashion storefront: full-bleed hero
+// banners, a benefits strip, shop-by-category tiles, and the manifesto. It
+// only composes the landing pieces; each one lives in its own file under
+// components/, built from the site's own components, products and tokens.
 export default function Landing() {
   const { isOpen } = useCart();
   const pageRef = useRef(null);
@@ -27,8 +30,10 @@ export default function Landing() {
       <LandingHeader />
       <main>
         <LandingHero />
+        <LandingHighlights />
         <Marquee />
-        <FeaturedShop />
+        <LandingCategories />
+        <LandingManifesto />
       </main>
       <LandingFooter />
     </div>

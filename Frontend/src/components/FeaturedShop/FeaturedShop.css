@@ -1,8 +1,0 @@
-/* Featured shop preview on the landing page, using the same grid as the shop page. */
-.featured-meta { color: var(--dim); padding-bottom: 8px; }
-.featured-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
-.featured-all { margin-top: clamp(24px, 4vw, 40px); }
-
-@media (max-width: 960px) {
-  .featured-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}

@@ -1,23 +1,63 @@
-/* Landing hero, aligned with the dashboard Hero. */
-.landing-hero { padding-block: clamp(28px, 5vw, 64px) clamp(36px, 6vw, 80px); }
-.landing-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+/* Full-bleed campaign hero for the landing page: one big message per slide
+   with a Shop now button, filling the viewport below the sticky header.
+   Scrolling steps through the slides (see LandingHero.jsx). */
+.landing-hero {
+  position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+  min-height: max(560px, calc(100svh - 84px));
+}
+.landing-hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi) 0%, #1a1a1a 60%, var(--stage-lo) 100%);
+}
+.landing-hero-ghost {
+  position: absolute; right: -6%; top: 50%; width: min(75%, 900px); aspect-ratio: var(--logo-ratio);
+  transform: translateY(-50%); background: var(--ink); opacity: .05; pointer-events: none;
+}
+.landing-slide {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  padding-block: clamp(36px, 6vw, 72px) 76px;
+  opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s;
+}
+.landing-slide.active { opacity: 1; visibility: visible; }
+.landing-slide-grid {
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(20px, 4vw, 56px); align-items: center;
+}
 .landing-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
 .landing-kicker { color: var(--dim); display: flex; align-items: center; gap: 10px; }
 .landing-kicker::before { content: ""; width: 9px; height: 9px; background: var(--ink); border-radius: 55% 45% 60% 40%; }
 .landing-line {
   font-family: var(--font-display); font-stretch: 62%; font-weight: 900; text-transform: uppercase;
-  font-size: clamp(3.6rem, 9.5vw, 8rem); line-height: .86;
+  font-size: clamp(3.4rem, 9.5vw, 8rem); line-height: .86;
 }
 .landing-sub { color: var(--dim); }
-.landing-text { color: var(--dim); max-width: 46ch; }
 .landing-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 .landing-art { min-width: 0; }
 .landing-mark { width: 100%; max-width: 720px; margin-left: auto; aspect-ratio: var(--logo-ratio); }
+.landing-mark-letters { aspect-ratio: var(--let-ratio); }
+.landing-slide-stage {
+  aspect-ratio: 4 / 5; max-height: 540px; width: min(100%, 460px); margin-left: auto;
+  display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi) 0%, #1a1a1a 60%, var(--stage-lo) 100%);
+  border: 1px solid var(--line);
+}
+
+.landing-dots {
+  position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2;
+  display: flex; gap: 10px;
+}
+.landing-dot {
+  width: 34px; height: 5px; padding: 0; background: var(--line); transition: background .2s;
+}
+.landing-dot:hover { background: var(--dim); }
+.landing-dot.active { background: var(--ink); }
 
 @media (max-width: 960px) {
-  .landing-grid { grid-template-columns: minmax(0, 1fr); }
+  .landing-slide-grid { grid-template-columns: minmax(0, 1fr); }
   .landing-art { order: -1; }
-  .landing-mark { margin-left: 0; max-width: 560px; }
+  .landing-mark { margin-left: 0; max-width: 460px; }
+  .landing-slide-stage { margin-left: 0; max-height: 320px; }
 }
 @media (max-width: 600px) {
   .landing-cta { align-self: stretch; }
