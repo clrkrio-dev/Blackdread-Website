@@ -9,10 +9,12 @@ export const BRAND = {
 // Orders at or above this subtotal (in pesos) show "Free shipping unlocked".
 export const FREE_SHIP = 3500;
 
+// Routes to the separate shop / details / about / login pages.
 export const NAV = [
-  { label: 'Shop', href: '#shop' },
-  { label: 'Details', href: '#details' },
-  { label: 'About', href: '#about' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Details', href: '/details' },
+  { label: 'About', href: '/about' },
+  { label: 'Login', href: '/login' },
 ];
 
 export const SPECS = [

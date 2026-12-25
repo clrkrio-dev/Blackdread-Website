@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Brand from '../Brand/Brand';
 import { BRAND, NAV } from '../../data/site';
 import './Footer.css';
@@ -10,9 +11,9 @@ export default function Footer() {
           <Brand />
           <nav className="foot-nav" aria-label="Footer">
             {NAV.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} to={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a href="#top">Back to top</a>
           </nav>

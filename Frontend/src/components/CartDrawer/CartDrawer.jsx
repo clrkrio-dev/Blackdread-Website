@@ -93,7 +93,7 @@ export default function CartDrawer() {
         ) : (
           <div className="empty">
             <p>Your bag is empty.</p>
-            <Button href="#shop" variant="ghost" onClick={closeBag}>
+            <Button to="/shop" variant="ghost" onClick={closeBag}>
               Browse Drop 01
             </Button>
           </div>

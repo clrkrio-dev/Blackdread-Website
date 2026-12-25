@@ -1,0 +1,35 @@
+/* Login page, using the same tokens, panel, borders and mono labels as the rest of the site. */
+.login-meta { color: var(--dim); padding-bottom: 8px; }
+
+.login-form {
+  max-width: 520px; display: flex; flex-direction: column; gap: 20px;
+  border: 1px solid var(--line); background: var(--panel);
+  padding: clamp(20px, 4vw, 32px);
+}
+.login-field { display: flex; flex-direction: column; gap: 8px; }
+.login-label { color: var(--dim); }
+.login-input {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem;
+}
+.login-input::placeholder { color: var(--dim); }
+.login-input:focus { border-color: var(--ink); }
+.login-input[aria-invalid="true"] { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 2px; }
+
+.login-password-row { display: flex; }
+.login-password-row .login-input { flex: 1 1 auto; min-width: 0; }
+.login-toggle {
+  flex: 0 0 auto; padding: 0 14px; border: 1px solid var(--line); border-left: 0;
+  background: var(--bg); color: var(--dim); transition: color .2s, background .2s;
+}
+.login-toggle:hover { color: var(--ink); }
+
+.login-error { color: var(--ink); font-size: .72rem; }
+.login-note { border: 1px solid var(--line); padding: 12px 14px; color: var(--ink); font-size: .74rem; }
+.login-submit { align-self: flex-start; }
+.login-help { font-size: .72rem; }
+
+@media (max-width: 600px) {
+  .login-submit { align-self: stretch; }
+}

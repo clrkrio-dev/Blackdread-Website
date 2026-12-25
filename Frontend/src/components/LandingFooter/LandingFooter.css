@@ -1,0 +1,8 @@
+/* Footer for the landing page, aligned with the dashboard Footer. */
+.landing-foot { border-top: 1px solid var(--line); padding-block: 40px 28px; }
+.landing-foot-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.landing-foot .brand-mark { height: 64px; }
+.landing-foot-bot {
+  display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim);
+}

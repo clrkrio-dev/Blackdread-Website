@@ -16,7 +16,7 @@ export default function About() {
           </p>
           <p className="dim">Everything is cut to be worn loud and worn long. Nothing here is made to blend in.</p>
           <div>
-            <Button href="#shop">Shop Drop 01</Button>
+            <Button to="/shop">Shop Drop 01</Button>
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@ import './Hero.css';
 
 export default function Hero() {
   return (
-    <section className="hero" id="top">
+    <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="mono kicker">Drop 01 / Now live</p>
@@ -15,8 +15,8 @@ export default function Hero() {
           </p>
           <p className="mono hero-sub">Est. {BRAND.est} / Heavyweight streetwear</p>
           <div className="hero-cta">
-            <Button href="#shop">Shop Drop 01</Button>
-            <Button href="#about" variant="ghost">About</Button>
+            <Button to="/shop">Shop Drop 01</Button>
+            <Button to="/about" variant="ghost">About</Button>
           </div>
         </div>
         <div className="hero-art">

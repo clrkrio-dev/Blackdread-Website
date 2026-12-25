@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Brand from '../Brand/Brand';
 import { NAV } from '../../data/site';
 import { useCart } from '../../hooks/useCart';
@@ -12,9 +13,9 @@ export default function Header() {
         <Brand />
         <nav className="nav" aria-label="Main">
           {NAV.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} to={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <button
