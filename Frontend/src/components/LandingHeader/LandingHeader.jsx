@@ -34,8 +34,8 @@ export default function LandingHeader() {
   };
 
   const menuLinks = [
-    ...NAV,
-    user ? { label: 'Enter the site', href: '/home' } : { label: 'Create account', href: '/register' },
+    ...NAV.filter((item) => !(item.href === '/login' && user)),
+    ...(user ? [{ label: 'Dashboard', href: '/home' }, { label: 'Log out', href: '/logout' }] : []),
   ];
 
   return (
@@ -56,9 +56,9 @@ export default function LandingHeader() {
         <Brand />
 
         <div className="landing-actions">
-          <Link className="landing-action" to="/login" aria-label="Account, log in">
+          <Link className="landing-action" to={user ? '/home' : '/login'} aria-label={user ? 'Account, dashboard' : 'Account, log in'}>
             <User size={22} strokeWidth={1.5} aria-hidden="true" />
-            <span>Account</span>
+            <span>{user ? 'Account' : 'Account'}</span>
           </Link>
           <button
             type="button"
