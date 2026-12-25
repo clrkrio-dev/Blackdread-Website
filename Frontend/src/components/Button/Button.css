@@ -1,0 +1,14 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink);
+  font-weight: 800; font-size: .86rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: transparent; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--on-ink); }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+
+@media (max-width: 600px) {
+  .btn { padding: 14px 16px; }
+}

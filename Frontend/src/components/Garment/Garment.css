@@ -1,0 +1,21 @@
+.garment {
+  position: relative; width: 84%; aspect-ratio: 10 / 11;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.gsvg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .5)); }
+
+/* drawing parts: .gb is the cloth colour, the rest are seams, shadows and highlights */
+.gb { fill: var(--g); }
+.s-rim { fill: none; stroke: rgba(255, 255, 255, .11); stroke-width: 1.5; stroke-linejoin: round; }
+.s-dk { fill: rgba(0, 0, 0, .3); }
+.s-ln { fill: none; stroke: rgba(0, 0, 0, .4); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.s-rib { stroke: rgba(0, 0, 0, .28); stroke-width: 1.4; }
+.s-hl { fill: none; stroke: rgba(255, 255, 255, .075); stroke-width: 2; stroke-linecap: round; }
+.s-w5 { stroke-width: 5; }
+.s-w7 { stroke-width: 7; stroke: rgba(0, 0, 0, .3); }
+.s-dash { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.s-cord { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 3; stroke-linecap: round; }
+.s-aglet { fill: rgba(255, 255, 255, .6); }
+
+/* the logo print, painted with --pc */
+.print { position: absolute; aspect-ratio: var(--logo-ratio); background: var(--pc); opacity: .96; pointer-events: none; }

@@ -1,0 +1,23 @@
+.line { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+.thumb {
+  position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi), var(--stage-lo));
+}
+.thumb .garment { width: 94%; transition: none; }
+.thumb .gsvg { filter: none; }
+
+.ld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ld .pname { font-size: 1.05rem; }
+
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); width: max-content; margin-top: 4px; }
+.qty button { width: 34px; height: 34px; font-size: 1.1rem; }
+.qty button:hover { background: var(--ink); color: var(--on-ink); }
+.qty span { min-width: 30px; text-align: center; font-family: var(--font-mono); font-size: .85rem; }
+
+.lr { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.link {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0;
+}
+.link:hover { color: var(--ink); }

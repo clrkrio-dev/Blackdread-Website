@@ -1,0 +1,189 @@
+/* Landing page styles. Values mirror the dashboard's Header, Hero, Shop and
+   Footer (same tokens, .wrap width, 68px bar, type sizes and breakpoints),
+   so the landing page aligns with the main site instead of inventing a new look. */
+
+/* top bar, aligned with the dashboard header */
+.landing-bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: rgba(13, 13, 13, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.landing-bar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+.landing-nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 34px);
+}
+.landing-nav a {
+  padding: 10px 2px;
+  color: var(--dim);
+  transition: color 0.2s;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.landing-nav a:hover {
+  color: var(--ink);
+}
+.landing-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.landing-cart-btn:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.landing-cart-btn b {
+  font-weight: 500;
+  min-width: 1.4em;
+  text-align: center;
+}
+
+/* hero, aligned with the dashboard hero */
+.landing-hero {
+  padding-block: clamp(28px, 5vw, 64px) clamp(36px, 6vw, 80px);
+}
+.landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.landing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+}
+.landing-kicker {
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.landing-kicker::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  border-radius: 55% 45% 60% 40%;
+}
+.landing-line {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3.6rem, 9.5vw, 8rem);
+  line-height: 0.86;
+}
+.landing-sub {
+  color: var(--dim);
+}
+.landing-text {
+  color: var(--dim);
+  max-width: 46ch;
+}
+.landing-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.landing-art {
+  min-width: 0;
+}
+.landing-mark {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  aspect-ratio: var(--logo-ratio);
+}
+
+/* featured preview, using the same grid as the shop */
+.landing-meta {
+  color: var(--dim);
+  padding-bottom: 8px;
+}
+.landing-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+}
+.landing-all {
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+/* footer, aligned with the dashboard footer */
+.landing-foot {
+  border-top: 1px solid var(--line);
+  padding-block: 40px 28px;
+}
+.landing-foot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.landing-foot .brand-mark {
+  height: 64px;
+}
+.landing-foot-nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.landing-foot-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dim);
+  padding: 6px 0;
+}
+.landing-foot-nav a:hover {
+  color: var(--ink);
+}
+.landing-foot-bot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+
+@media (max-width: 960px) {
+  .landing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-art {
+    order: -1;
+  }
+  .landing-mark {
+    margin-left: 0;
+    max-width: 560px

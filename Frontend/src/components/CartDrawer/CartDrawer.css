@@ -1,0 +1,30 @@
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .62); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 90; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); z-index: 100;
+  display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform .32s cubic-bezier(.2, .7, .2, 1), visibility 0s .32s;
+}
+.drawer.open { transform: none; visibility: visible; transition-delay: 0s; }
+
+.d-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.d-head h2 { font-family: var(--font-display); font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 2.2rem; line-height: 1; }
+.d-close { padding: 8px 4px; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.d-close:hover { color: var(--ink); }
+
+.ship { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.meter { height: 4px; background: var(--line); }
+.meter span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .4s; }
+
+.lines { flex: 1; overflow-y: auto; padding: 4px 20px; }
+
+.empty { padding: 40px 20px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.empty p { color: var(--dim); }
+
+.d-foot { padding: 18px 20px 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.sub { display: flex; justify-content: space-between; align-items: baseline; }
+.sub strong { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 500; }
+.note { color: var(--ink); border: 1px solid var(--line); padding: 12px 14px; font-size: .92rem; }

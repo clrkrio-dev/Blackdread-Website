@@ -1,0 +1,15 @@
+.sizes { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 3px; }
+.sz {
+  height: 38px; border: 1px solid var(--line); font-family: var(--font-mono); font-size: .74rem; letter-spacing: .04em;
+  text-transform: uppercase; transition: background .15s, color .15s, border-color .15s;
+}
+.sz:hover { border-color: var(--dim); }
+.sz[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+/* shown when "Add to bag" is pressed before a size is picked */
+.sizes.need { animation: nudge .4s; outline: 1px solid var(--ink); outline-offset: 3px; }
+@keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+@media (max-width: 600px) {
+  .sz { height: 40px; font-size: .7rem; }
+}

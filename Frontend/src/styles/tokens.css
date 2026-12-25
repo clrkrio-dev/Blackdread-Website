@@ -1,0 +1,23 @@
+/* Design tokens: the colours, fonts and logo files the whole site is built from. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0d0d0d;
+  --panel: #151515;
+  --stage-hi: #2d2d2d;
+  --stage-lo: #151515;
+  --line: #2a2a2a;
+  --ink: #dcdcdc;
+  --dim: #8f8f8f;
+  --on-ink: #0d0d0d;
+
+  --font-display: "Archivo Variable", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* the logo is used as a mask, so it can be painted in any colour */
+  --logo: url("../assets/logo-full.png");
+  --logo-let: url("../assets/logo-letters.png");
+  --logo-ratio: 1.2394;
+  --let-ratio: 2.0563;
+}

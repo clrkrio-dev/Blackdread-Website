@@ -1,0 +1,6 @@
+.notice { border-bottom: 1px solid var(--line); background: var(--panel); }
+.notice p { padding-block: 9px; text-align: center; color: var(--dim); }
+
+@media (max-width: 600px) {
+  .notice p { font-size: .7rem; letter-spacing: .04em; }
+}

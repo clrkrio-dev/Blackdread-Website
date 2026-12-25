@@ -1,0 +1,6 @@
+.brand { display: block; }
+.brand-mark { height: 42px; aspect-ratio: var(--let-ratio); }
+
+@media (max-width: 600px) {
+  .brand-mark { height: 36px; }
+}
