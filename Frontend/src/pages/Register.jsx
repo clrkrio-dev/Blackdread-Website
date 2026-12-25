@@ -66,10 +66,11 @@ export default function RegisterPage() {
   return (
     <PageShell>
       <section className="sec">
-        <div className="wrap">
-          <div className="sec-head">
-            <h1 className="h-xl fuzz">Register</h1>
+        <div className="wrap auth-layout">
+          <div className="auth-head">
             <p className="mono login-meta">Members / Join Drop 01</p>
+            <h1 className="h-xl fuzz">Register</h1>
+            <p className="auth-lead">Create your account to access the drop.</p>
           </div>
 
           {loading ? (

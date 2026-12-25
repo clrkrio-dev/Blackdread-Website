@@ -8,6 +8,7 @@
     "dev": "nodemon server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "db:test": "node config/test-database.js",
+    "db:seed": "node prisma/seed.js",
     "postinstall": "prisma skills sync || exit 0"
   },
   "keywords": [],

@@ -46,7 +46,7 @@ router.post('/login', async (req, res) => {
   if (!parsed.success) {
     return fail(res, 400, parsed.error.issues[0]?.message ?? 'Check the form and try again.');
   }
-  const user = findByEmail(parsed.data.email);
+  const user = await findByEmail(parsed.data.email);
   const passwordOk = user && (await bcrypt.compare(parsed.data.password, user.passwordHash));
   if (!passwordOk) {
     return fail(res, 401, 'Invalid email or password.');

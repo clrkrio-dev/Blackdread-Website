@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import { rateLimit } from "express-rate-limit";
 
 import authRouter from "./routes/auth.js";
+import dashboardRouter from "./routes/dashboard.js";
 import productRoutes from "./routes/product.routes.js";
 import variantRoutes from "./routes/variant.routes.js";
 import inventoryRoutes from "./routes/inventory.routes.js";
@@ -42,6 +43,9 @@ app.use(
   rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: true, legacyHeaders: false }),
   authRouter
 );
+
+// Role-based dashboards (RBAC)
+app.use("/api/dashboard", dashboardRouter);
 
 // API routes
 app.use("/api/products", productRoutes);

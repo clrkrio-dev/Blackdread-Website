@@ -1,9 +1,29 @@
 /* Login / register pages, using the same tokens, panel, borders and mono
    labels as the rest of the site. */
-.login-meta { color: var(--dim); padding-bottom: 8px; }
+.auth-layout {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.auth-head {
+  margin-bottom: 28px;
+}
+
+.auth-head .h-xl {
+  margin-top: 8px;
+}
+
+.login-meta { color: var(--dim); }
+
+.auth-lead {
+  margin-top: 14px;
+  color: var(--dim);
+  max-width: 38ch;
+}
 
 .login-form {
-  max-width: 520px; display: flex; flex-direction: column; gap: 20px;
+  width: 100%;
+  display: flex; flex-direction: column; gap: 20px;
   border: 1px solid var(--line); background: var(--panel);
   padding: clamp(20px, 4vw, 32px);
 }

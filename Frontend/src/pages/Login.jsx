@@ -53,10 +53,11 @@ export default function LoginPage() {
   return (
     <PageShell>
       <section className="sec">
-        <div className="wrap">
-          <div className="sec-head">
-            <h1 className="h-xl fuzz">Login</h1>
+        <div className="wrap auth-layout">
+          <div className="auth-head">
             <p className="mono login-meta">Members / Drop 01 access</p>
+            <h1 className="h-xl fuzz">Login</h1>
+            <p className="auth-lead">Sign in to enter the site.</p>
           </div>
 
           {loading ? (

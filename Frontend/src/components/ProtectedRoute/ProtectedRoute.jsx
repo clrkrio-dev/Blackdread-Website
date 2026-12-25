@@ -2,11 +2,17 @@ import { Navigate, useLocation } from 'react-router-dom';
 import PageShell from '../PageShell/PageShell';
 import { useAuth } from '../../hooks/useAuth';
 
-// Guards a page behind sign-in (used for the main dashboard at /home):
-// while the session check runs, show a checking message; visitors with no
-// account/session are redirected to /login, remembering where they were
-// headed so login can send them straight back afterwards.
-export default function ProtectedRoute({ children }) {
+export function dashboardPathForRole(role) {
+  if (role === 'OWNER') return '/dashboard/owner';
+  if (role === 'ADMIN') return '/dashboard/admin';
+  return '/dashboard/customer';
+}
+
+// Guards a page behind sign-in and (optionally) specific roles.
+// - loading: show a checking message
+// - no session: redirect to /login, remembering the intended destination
+// - wrong role: redirect to the user's own dashboard
+export default function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
   const location = useLocation();
 
@@ -24,6 +30,10 @@ export default function ProtectedRoute({ children }) {
 
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  if (roles && !roles.includes(user.role)) {
+    return <Navigate to={dashboardPathForRole(user.role)} replace />;
   }
 
   return children;

@@ -17,14 +17,18 @@ export function sessionCookieOptions(maxAge) {
 
 // Gate for routes that need a signed-in user: resolves the bd_session
 // cookie to a user, or answers 401.
-export function requireAuth(req, res, next) {
-  const token = req.cookies?.[SESSION_COOKIE];
-  const session = getSession(token);
-  const user = session ? findById(session.userId) : null;
-  if (!user) {
-    return res.status(401).json({ success: false, message: 'Not signed in.' });
+export async function requireAuth(req, res, next) {
+  try {
+    const token = req.cookies?.[SESSION_COOKIE];
+    const session = getSession(token);
+    const user = session ? await findById(session.userId) : null;
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Not signed in.' });
+    }
+    req.user = toPublicUser(user);
+    req.sessionToken = token;
+    return next();
+  } catch (err) {
+    return next(err);
   }
-  req.user = toPublicUser(user);
-  req.sessionToken = token;
-  return next();
 }

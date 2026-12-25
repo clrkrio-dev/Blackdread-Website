@@ -7,31 +7,35 @@
 - Separate pages/routes: `/` landing, `/home` main dashboard, `/shop`, `/details`, `/about`, `/login`, `/register` (unknown routes redirect to `/`).
 - Dashboard (`/home`) is protected: unauthenticated users are redirected to `/login` and returned to their intended route after login/register.
 - Login + register pages added (cookie/session-based auth flow via API).
+- Role dashboards added with RBAC: `/home` redirects by role to `/dashboard/customer`, `/dashboard/admin`, or `/dashboard/owner` (route-guarded on frontend).
+- Shop catalog aligned to backend: frontend loads `/api/products` (merged with local visual fields) with fallback to static catalog.
 - All footers unified to the landing footer style (wordmark + horizontal Instagram / Facebook / Contact links).
 - Favicon/icon links fixed and added (`favicon-16/32.png`, `apple-touch-icon.png`, `theme-color`).
 
 ### Backend (Express)
 - Auth endpoints implemented: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`.
 - Per-user session uses an `httpOnly` `bd_session` cookie (server-side session store, bcrypt passwords, zod validation, rate-limited auth routes).
-- Auth storage is currently **in-memory** (`stores/users.js`, `stores/sessions.js`) — users/sessions reset on server restart.
+- Users are stored in PostgreSQL via Prisma (`stores/users.js` is DB-backed). Sessions remain **in-memory** (`stores/sessions.js`) for now (sessions reset on server restart).
+- RBAC added: roles `CUSTOMER`/`ADMIN`/`OWNER`, `requireRole(...)` middleware, and role-protected dashboard API endpoints (`/api/dashboard`, `/api/dashboard/customer|admin|owner`).
 
 ### Database / Prisma
 - PostgreSQL connection verified reachable with the configured `DATABASE_URL` (`localhost:5432`, db `blackdread_db`, PostgreSQL 18.7).
 - Prisma wiring fixed: `config/database.js` imports the generated client from `../src/generated/prisma/client.ts` (matching `schema.prisma` output), `config/test-database.js` import path fixed, server connects Prisma on startup, and `npm run db:test` added.
 - `prisma/schema.prisma` validated and Prisma Client regenerated (Prisma 7.10.1).
-- Schema is **not yet synced** to the database (no migrations; DB currently only has an empty `public.users` table), and the app/auth flow is not yet using Prisma/DB.
+- Schema synced to the database with `prisma db push` (all model tables created). `npm run db:test` passes (connects + counts all tables).
+- Catalog seed added (`npm run db:seed`) to align DB products/variants with the frontend catalog slugs.
 
 ### Pending / next
-- Sync Prisma schema to the database (migration or `db push`) and align existing DB tables.
-- Move auth/user persistence from in-memory stores to the database (Prisma).
-- Wire real product/cart/order data as needed.
+- Move session persistence from in-memory to the database (auth users are already DB-backed).
+- Wire real cart/order/checkout flows end-to-end (cart/orders models exist in schema).
+- Add migrations/history (`prisma migrate`) when ready for a stable schema workflow.
 
 ## Database architecture (Prisma / PostgreSQL)
 
 Source: `Backend/prisma/schema.prisma` (PostgreSQL, Prisma Client JS, generated to `Backend/src/generated/prisma`).
 
 ### Enums
-- `UserRole`: `CUSTOMER`, `ADMIN`
+- `UserRole`: `CUSTOMER`, `ADMIN`, `OWNER`
 - `OrderStatus`: `PENDING_PAYMENT`, `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `REFUNDED`
 - `PaymentStatus`: `PENDING`, `PROCESSING`, `SUCCEEDED`, `FAILED`, `CANCELLED`, `REFUNDED`
 - `PaymentProvider`: `PAYMONGO`, `CASH_ON_DELIVERY`, `BANK_TRANSFER`, `OTHER`
@@ -59,4 +63,60 @@ Source: `Backend/prisma/schema.prisma` (PostgreSQL, Prisma Client JS, generated 
 - IDs use UUIDs (`@default(uuid())`).
 - `OrderItem` stores product/variant snapshots so order history remains stable if catalog data changes.
 - Deletions that would break history are restricted (e.g. variant/order/payment references); cart/address children cascade from their owner.
-- Current runtime auth is still in-memory; DB models are defined but not yet wired into the auth/product/order flows.
+- Current runtime auth is still in-memory; DB models/tables exist but auth is not yet wired to the database. Product/variant/inventory routes query the DB.
+
+## Backend API management
+
+Base URL (dev): `http://localhost:5000` (from `Backend/.env` `PORT`, default 5000).  
+Frontend origin/CORS: `CLIENT_URL` (default `http://localhost:5173`), credentials enabled.
+
+### Run / manage
+```powershell
+cd "C:\Users\johnc\Documents\Blackdread Website\Backend"
+npm install
+npm run dev      # start API with nodemon (connects Prisma on startup)
+npm start        # start API with node
+npm run db:test  # test Prisma/Postgres connection
+```
+
+Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`, `JWT_SECRET`). The server connects to the database during startup (`prisma.$connect()`).
+
+### Auth / security
+- Session auth: `httpOnly` `bd_session` cookie (server-side in-memory session; 7-day TTL). Use `credentials: true` / `withCredentials` from the frontend.
+- `GET /api/auth/me` requires a valid session (`401` when not signed in).
+- Admin-protected routes require a signed-in `ADMIN` or `OWNER` user (`requireAdmin` resolves session; returns `401` unauthenticated / `403` non-admin).
+- Auth endpoints are rate-limited (`/api/auth`, 100 req / 15 min).
+- Global middleware: `helmet`, CORS, JSON body parser (`1mb`), cookie parser, 404 handler, error handler.
+
+### Endpoints
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/health` | Public | Health check (`success`, message, environment). |
+| POST | `/api/auth/register` | Public | Register `{ name?, email, password }`; creates session cookie; returns user. |
+| POST | `/api/auth/login` | Public | Login `{ email, password }`; creates session cookie; returns user. |
+| POST | `/api/auth/logout` | Public | Destroys session and clears cookie. |
+| GET | `/api/auth/me` | Session | Returns current signed-in user. |
+| GET | `/api/dashboard` | Session | Returns role-aware dashboard payload for the signed-in user. |
+| GET | `/api/dashboard/customer` | Role: `CUSTOMER` | Customer dashboard payload (RBAC-protected). |
+| GET | `/api/dashboard/admin` | Role: `ADMIN` | Admin dashboard payload (RBAC-protected). |
+| GET | `/api/dashboard/owner` | Role: `OWNER` | Owner dashboard payload (RBAC-protected). |
+| GET | `/api/products` | Public | List products (query: `page`, `limit`, `search`, `category`, `activeOnly`, `sort`). |
+| GET | `/api/products/:id` | Public | Get product by id (includes images/variants). |
+| POST | `/api/products` | Admin | Create product. |
+| PATCH | `/api/products/:id` | Admin | Update product. |
+| DELETE | `/api/products/:id` | Admin | Archive product (sets inactive/unfeatured). |
+| POST | `/api/products/:productId/variants` | Admin | Create product variant. |
+| PATCH | `/api/variants/:id` | Admin | Update variant. |
+| PATCH | `/api/inventory/:variantId` | Admin | Adjust inventory (`quantityChange`, `note`); records inventory movement. |
+
+### Response / error shape
+- Success: `{ "success": true, ... }` (data/list payload varies by endpoint).
+- Errors: `{ "success": false, "message": "..." }` (validation errors include `errors`).
+- Common statuses: `400` validation, `401` not signed in, `403` admin required, `404` not found, `409` conflict/insufficient inventory, `500` server error.
+
+### Current status / caveat
+- API server boots and auth/health/guard routes work.
+- Prisma schema is synced to PostgreSQL (`db push`); DB-backed product/variant/inventory routes query the real DB.
+- Auth users are DB-backed (Prisma); sessions remain in-memory.
+- Frontend shop loads catalog from `/api/products` (with fallback to local static catalog for visual fields/resilience). Use `prisma migrate dev` when you want versioned migrations.
