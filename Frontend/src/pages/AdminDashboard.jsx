@@ -1,30 +1,36 @@
-import DashboardLayout from '../components/Dashboard/DashboardLayout';
+import AdminLayout from '../components/AdminLayout/AdminLayout';
 
 export default function AdminDashboard() {
   return (
-    <DashboardLayout
-      eyebrow="Role / Admin"
-      title="Admin"
-      lead="Manage the store catalog, inventory, and day-to-day operations."
-      cards={[
-        {
-          label: 'Catalog',
-          title: 'Products',
-          text: 'Review and manage products, variants, and pricing.',
-          to: '/shop',
-          linkLabel: 'View shop',
-        },
-        {
-          label: 'Operations',
-          title: 'Inventory',
-          text: 'Track stock levels and inventory movements for each variant.',
-        },
-        {
-          label: 'Support',
-          title: 'Orders',
-          text: 'Review customer orders and support order issues.',
-        },
-      ]}
-    />
+    <AdminLayout
+      title="Dashboard"
+      subtitle="Overview of store activity, orders, and catalog status."
+    >
+      <div className="admin-stats">
+        <div className="admin-stat">
+          <p className="mono admin-stat-label">PRODUCTS</p>
+          <p className="admin-stat-value">9</p>
+        </div>
+        <div className="admin-stat">
+          <p className="mono admin-stat-label">ORDERS</p>
+          <p className="admin-stat-value">0</p>
+        </div>
+        <div className="admin-stat">
+          <p className="mono admin-stat-label">CUSTOMERS</p>
+          <p className="admin-stat-value">—</p>
+        </div>
+        <div className="admin-stat">
+          <p className="mono admin-stat-label">PAYMENTS</p>
+          <p className="admin-stat-value">—</p>
+        </div>
+      </div>
+
+      <div className="admin-panel">
+        <h2 className="admin-panel-title">Welcome to the admin panel</h2>
+        <p className="admin-panel-text">
+          Use the main menu to manage products, categories, inventory, orders, payments, and customers.
+        </p>
+      </div>
+    </AdminLayout>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import Header from '../Header/Header';
+import LandingHeader from '../LandingHeader/LandingHeader';
 import Footer from '../Footer/Footer';
 import { useCart } from '../../hooks/useCart';
 import { useInert } from '../../hooks/useInert';
@@ -20,7 +20,7 @@ export default function PageShell({ children }) {
 
   return (
     <div id="top" ref={pageRef}>
-      <Header />
+      <LandingHeader />
       <main>{children}</main>
       <Footer />
     </div>

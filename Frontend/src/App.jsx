@@ -10,8 +10,18 @@ import LoginPage from './pages/Login';
 import RegisterPage from './pages/Register';
 import CustomerDashboard from './pages/CustomerDashboard';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminInventory from './pages/admin/AdminInventory';
+import AdminOrders from './pages/admin/AdminOrders';
+import AdminPayments from './pages/admin/AdminPayments';
+import AdminCustomers from './pages/admin/AdminCustomers';
+import AdminAnalytics from './pages/admin/AdminAnalytics';
+import AdminSettings from './pages/admin/AdminSettings';
+import AdminProfile from './pages/admin/AdminProfile';
 import OwnerDashboard from './pages/OwnerDashboard';
 import DashboardRedirect from './pages/DashboardRedirect';
+import LogoutPage from './pages/Logout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import CartDrawer from './components/CartDrawer/CartDrawer';
 import LiveRegion from './components/LiveRegion/LiveRegion';
@@ -45,14 +55,17 @@ export default function App() {
                 </ProtectedRoute>
               )}
             />
-            <Route
-              path="/dashboard/admin"
-              element={(
-                <ProtectedRoute roles={['ADMIN']}>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              )}
-            />
+            <Route path="/dashboard/admin" element={<Navigate to="/admin" replace />} />
+            <Route path="/admin" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminDashboard /></ProtectedRoute>)} />
+            <Route path="/admin/products" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminProducts /></ProtectedRoute>)} />
+            <Route path="/admin/categories" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminCategories /></ProtectedRoute>)} />
+            <Route path="/admin/inventory" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminInventory /></ProtectedRoute>)} />
+            <Route path="/admin/orders" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminOrders /></ProtectedRoute>)} />
+            <Route path="/admin/payments" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminPayments /></ProtectedRoute>)} />
+            <Route path="/admin/customers" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminCustomers /></ProtectedRoute>)} />
+            <Route path="/admin/analytics" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminAnalytics /></ProtectedRoute>)} />
+            <Route path="/admin/settings" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminSettings /></ProtectedRoute>)} />
+            <Route path="/admin/profile" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminProfile /></ProtectedRoute>)} />
             <Route
               path="/dashboard/owner"
               element={(
@@ -66,6 +79,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/logout" element={<LogoutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <CartDrawer />

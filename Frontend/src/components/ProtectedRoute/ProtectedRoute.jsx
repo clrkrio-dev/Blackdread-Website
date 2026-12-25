@@ -4,7 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 export function dashboardPathForRole(role) {
   if (role === 'OWNER') return '/dashboard/owner';
-  if (role === 'ADMIN') return '/dashboard/admin';
+  if (role === 'ADMIN') return '/admin';
   return '/dashboard/customer';
 }
 

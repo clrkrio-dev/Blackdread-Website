@@ -28,6 +28,16 @@ export default function LandingHeader() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    exploreRef.current?.focus();
+  };
+
+  const menuLinks = [
+    ...NAV,
+    user ? { label: 'Enter the site', href: '/home' } : { label: 'Create account', href: '/register' },
+  ];
+
   return (
     <header className="landing-bar">
       <div className="wrap landing-bar-in">
@@ -63,18 +73,25 @@ export default function LandingHeader() {
       </div>
 
       {menuOpen && (
-        <nav id="landing-explore-menu" className="landing-menu" aria-label="Main">
-          <div className="wrap landing-menu-in">
-            {[...NAV, user
-              ? { label: 'Enter the site', href: '/home' }
-              : { label: 'Create account', href: '/register' }].map((link) => (
-              <Link key={link.href} to={link.href} onClick={() => setMenuOpen(false)}>
-                <span>{link.label}</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <>
+          <button type="button" className="landing-menu-backdrop" aria-label="Close menu" onClick={closeMenu} />
+          <nav id="landing-explore-menu" className="landing-menu open" aria-label="Main">
+            <div className="landing-menu-head">
+              <p className="mono landing-menu-kicker">Menu</p>
+              <button type="button" className="landing-menu-close mono" onClick={closeMenu} aria-label="Close menu">
+                Close
+              </button>
+            </div>
+            <div className="landing-menu-in">
+              {menuLinks.map((link) => (
+                <Link key={link.href} to={link.href} onClick={() => setMenuOpen(false)}>
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );
