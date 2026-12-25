@@ -1,12 +1,20 @@
+/* Site footer (same on every page): wordmark left, social/contact links in
+   a horizontal row right, copyright line below. */
 .foot { border-top: 1px solid var(--line); padding-block: 40px 28px; }
 .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .foot .brand-mark { height: 64px; }
-.foot-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.foot-nav a {
-  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
-  text-decoration: none; color: var(--dim); padding: 6px 0;
+
+/* Instagram / Facebook / Contact — always a single horizontal row */
+.foot-social {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: center;
+  gap: 10px clamp(18px, 3vw, 32px); list-style: none;
 }
-.foot-nav a:hover { color: var(--ink); }
+.foot-social a {
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; color: var(--dim); padding: 6px 0; transition: color .2s;
+}
+.foot-social a:hover { color: var(--ink); }
+
 .foot-bot {
   display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
   margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim);

@@ -5,6 +5,7 @@ import ProductVisual from '../ProductVisual/ProductVisual';
 import { BRAND, FREE_SHIP } from '../../data/site';
 import { PRODUCTS, getProduct } from '../../data/products';
 import { peso } from '../../utils/format';
+import { useAuth } from '../../hooks/useAuth';
 import './LandingHero.css';
 
 const STARTS_AT = Math.min(...PRODUCTS.map((p) => p.price));
@@ -50,6 +51,12 @@ const SLIDES = [
 ];
 
 export default function LandingHero() {
+  const { user } = useAuth();
+  // the dashboard (/home) is login-only: guests get Create account instead
+  // of an Enter the site button that would bounce them to /login
+  const enter = user
+    ? { label: 'Enter the site', to: '/home' }
+    : { label: 'Create account', to: '/register' };
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion] = useState(
@@ -137,6 +144,8 @@ export default function LandingHero() {
 
       {SLIDES.map((slide, i) => {
         const isActive = i === index;
+        const primary = i === SLIDES.length - 1 ? enter : slide.primary;
+        const ghost = i === 0 ? enter : slide.ghost;
         return (
           <article
             key={slide.kicker}
@@ -150,9 +159,9 @@ export default function LandingHero() {
                 <p className="landing-line">{slide.title}</p>
                 <p className="mono landing-sub">{slide.sub}</p>
                 <div className="landing-cta">
-                  <Button to={slide.primary.to}>{slide.primary.label}</Button>
-                  {slide.ghost && (
-                    <Button to={slide.ghost.to} variant="ghost">{slide.ghost.label}</Button>
+                  <Button to={primary.to}>{primary.label}</Button>
+                  {ghost && (
+                    <Button to={ghost.to} variant="ghost">{ghost.label}</Button>
                   )}
                 </div>
               </div>

@@ -1,22 +1,31 @@
-import { Link } from 'react-router-dom';
 import Brand from '../Brand/Brand';
-import { BRAND, NAV } from '../../data/site';
+import { BRAND, SOCIALS } from '../../data/site';
 import './Footer.css';
 
+// The site footer, used on every page (landing, dashboard, shop, details,
+// about, login, register): wordmark with the social/contact links in a
+// horizontal row, over the copyright line.
 export default function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
         <div className="foot-top">
           <Brand />
-          <nav className="foot-nav" aria-label="Footer">
-            {NAV.map((link) => (
-              <Link key={link.href} to={link.href}>
-                {link.label}
-              </Link>
-            ))}
-            <a href="#top">Back to top</a>
-          </nav>
+          <ul className="foot-social" aria-label="Social">
+            {SOCIALS.map((link) => {
+              const external = link.href.startsWith('http');
+              return (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
         <div className="foot-bot mono">
           <span>&copy; {BRAND.est} {BRAND.name}</span>

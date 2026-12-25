@@ -5,7 +5,7 @@ import LandingHighlights from '../components/LandingHighlights/LandingHighlights
 import Marquee from '../components/Marquee/Marquee';
 import LandingCategories from '../components/LandingCategories/LandingCategories';
 import LandingManifesto from '../components/LandingManifesto/LandingManifesto';
-import LandingFooter from '../components/LandingFooter/LandingFooter';
+import Footer from '../components/Footer/Footer';
 import { useCart } from '../hooks/useCart';
 import { useInert } from '../hooks/useInert';
 
@@ -35,7 +35,7 @@ export default function Landing() {
         <LandingCategories />
         <LandingManifesto />
       </main>
-      <LandingFooter />
+      <Footer />
     </div>
   );
 }

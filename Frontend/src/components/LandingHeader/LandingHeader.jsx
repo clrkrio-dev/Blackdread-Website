@@ -4,6 +4,7 @@ import { Search, ShoppingBag, User } from 'lucide-react';
 import Brand from '../Brand/Brand';
 import { NAV } from '../../data/site';
 import { useCart } from '../../hooks/useCart';
+import { useAuth } from '../../hooks/useAuth';
 import './LandingHeader.css';
 
 // The landing page's top bar, laid out like a fashion storefront header:
@@ -11,6 +12,7 @@ import './LandingHeader.css';
 // Account / Bag icon actions on the right.
 export default function LandingHeader() {
   const { count, openBag } = useCart();
+  const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const exploreRef = useRef(null);
 
@@ -63,7 +65,9 @@ export default function LandingHeader() {
       {menuOpen && (
         <nav id="landing-explore-menu" className="landing-menu" aria-label="Main">
           <div className="wrap landing-menu-in">
-            {[...NAV, { label: 'Enter the site', href: '/home' }].map((link) => (
+            {[...NAV, user
+              ? { label: 'Enter the site', href: '/home' }
+              : { label: 'Create account', href: '/register' }].map((link) => (
               <Link key={link.href} to={link.href} onClick={() => setMenuOpen(false)}>
                 <span>{link.label}</span>
                 <span aria-hidden="true">→</span>

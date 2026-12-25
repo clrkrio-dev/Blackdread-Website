@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import PageShell from '../components/PageShell/PageShell';
 import Button from '../components/Button/Button';
 import { useAuth } from '../hooks/useAuth';
@@ -12,6 +12,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // session (the backend sets the http-only cookie), so it lands signed in.
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // back to wherever the dashboard guard sent us from (defaults to /home)
+  const from = location.state?.from;
+  const afterAuth = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
   const { user, loading, register, logout } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,7 +45,7 @@ export default function RegisterPage() {
     setSubmitting(true);
     try {
       await register({ name: name.trim(), email: email.trim(), password });
-      navigate('/home');
+      navigate(afterAuth);
     } catch (err) {
       setNote(err.response?.data?.message || 'Could not create your account. Try again.');
     } finally {

@@ -9,12 +9,13 @@ import DetailsPage from './pages/Details';
 import AboutPage from './pages/About';
 import LoginPage from './pages/Login';
 import RegisterPage from './pages/Register';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import CartDrawer from './components/CartDrawer/CartDrawer';
 import LiveRegion from './components/LiveRegion/LiveRegion';
 
-// "/" is the landing page, "/home" is the main dashboard, and shop / details /
-// about / login / register also have their own separate pages. Anything else
-// goes back to the landing page.
+// "/" is the landing page, "/home" is the main dashboard (login required),
+// and shop / details / about / login / register also have their own separate
+// pages. Anything else goes back to the landing page.
 export default function App() {
   return (
     <CartProvider>
@@ -25,7 +26,14 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/home" element={<Home />} />
+            <Route
+            path="/home"
+            element={(
+              <ProtectedRoute>
+                <Home />
+              </ProtectedRoute>
+            )}
+          />
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/details" element={<DetailsPage />} />
             <Route path="/about" element={<AboutPage />} />

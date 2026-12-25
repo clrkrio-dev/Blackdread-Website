@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import PageShell from '../components/PageShell/PageShell';
 import Button from '../components/Button/Button';
 import { useAuth } from '../hooks/useAuth';
@@ -13,6 +13,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // never reaches JavaScript storage.
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // back to wherever the dashboard guard sent us from (defaults to /home)
+  const from = location.state?.from;
+  const afterAuth = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
   const { user, loading, login, logout } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,7 +42,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(email.trim(), password);
-      navigate('/home');
+      navigate(afterAuth);
     } catch (err) {
       setNote(err.response?.data?.message || 'Login failed. Check your email and password, then try again.');
     } finally {
