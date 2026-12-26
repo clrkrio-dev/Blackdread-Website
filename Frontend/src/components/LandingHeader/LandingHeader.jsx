@@ -5,6 +5,7 @@ import Brand from '../Brand/Brand';
 import { NAV } from '../../data/site';
 import { useCart } from '../../hooks/useCart';
 import { useAuth } from '../../hooks/useAuth';
+import { profilePathForRole } from '../../utils/roles';
 import './LandingHeader.css';
 
 // The landing page's top bar, laid out like a fashion storefront header:
@@ -107,7 +108,7 @@ export default function LandingHeader({ menuKicker = 'Menu', menuGroups = null }
         <Brand />
 
         <div className="landing-actions">
-          <Link className="landing-action" to={user ? '/home' : '/login'} aria-label={user ? 'Account, dashboard' : 'Account, log in'}>
+          <Link className="landing-action" to={user ? profilePathForRole(user.role) : '/login'} aria-label={user ? 'Account, profile' : 'Account, log in'}>
             <User size={22} strokeWidth={1.5} aria-hidden="true" />
             <span>{user ? 'Account' : 'Account'}</span>
           </Link>

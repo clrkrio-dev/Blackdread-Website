@@ -23,12 +23,13 @@ export default function ProductCard({ product }) {
   };
 
   const addToBag = () => {
+    if (product.inStock === false) return;
     if (!size) {
       setNeedSize(true);
       setShakeKey((k) => k + 1);
       return;
     }
-    addItem(product.id, size);
+    addItem(product, size);
   };
 
   return (
@@ -56,11 +57,11 @@ export default function ProductCard({ product }) {
           label={`Size for ${product.name}, ${product.cname}`}
         />
 
-        <Button className="add" onClick={addToBag}>
-          Add to bag
+        <Button className="add" onClick={addToBag} disabled={product.inStock === false}>
+          {product.inStock === false ? 'Out of stock' : 'Add to bag'}
         </Button>
         <p className="mono pmsg" aria-live="polite">
-          {needSize ? 'Choose a size first' : ''}
+          {needSize ? 'Choose a size first' : product.inStock === false ? 'Currently unavailable' : ''}
         </p>
       </div>
     </article>

@@ -1,5 +1,4 @@
 import { useAuth } from '../../hooks/useAuth';
-import { ROLE_DETAILS } from '../../utils/roles';
 import { formatDate } from '../../utils/format';
 
 // Detailed signed-in user card used by every role's profile page
@@ -17,7 +16,6 @@ function initialsFor(user) {
 export default function AccountDetails() {
   const { user } = useAuth();
   const role = user?.role || 'CUSTOMER';
-  const details = ROLE_DETAILS[role] || ROLE_DETAILS.CUSTOMER;
 
   const rows = [
     { label: 'Full name', value: user?.name || '—' },
@@ -50,16 +48,6 @@ export default function AccountDetails() {
           </div>
         ))}
       </dl>
-
-      <div className="account-role">
-        <h3 className="account-role-title">{details.title}</h3>
-        <p className="account-role-text">{details.description}</p>
-        <ul className="account-caps">
-          {details.capabilities.map((cap) => (
-            <li key={cap}><span aria-hidden="true">—</span> {cap}</li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

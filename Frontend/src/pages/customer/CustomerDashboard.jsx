@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import RoleDashboard from '../../components/Dashboard/RoleDashboard';
 import { useAuth } from '../../hooks/useAuth';
 import { CUSTOMER_MENU } from '../../utils/roles';
@@ -5,6 +6,11 @@ import { CUSTOMER_MENU } from '../../utils/roles';
 // Customer dashboard (CUSTOMER only): own account, orders, and shopping.
 export default function CustomerDashboard() {
   const { user } = useAuth();
+  const links = [
+    { to: '/dashboard/customer/shop', label: 'Shop the drop', text: 'Browse products and add pieces to your bag.' },
+    { to: '/dashboard/customer/orders', label: 'My orders', text: 'Track the orders you have placed.' },
+    { to: '/dashboard/customer/profile', label: 'Profile', text: 'View your account details.' },
+  ];
   return (
     <RoleDashboard
       panelLabel="CUSTOMER PANEL"
@@ -18,7 +24,14 @@ export default function CustomerDashboard() {
       </div>
       <div className="admin-panel">
         <h2 className="admin-panel-title">Quick links</h2>
-        <p className="admin-panel-text">Use the menu to open the shop, view your orders, or update your profile.</p>
+        <ul className="admin-list">
+          {links.map((item) => (
+            <li key={item.to}>
+              <Link to={item.to}><strong>{item.label}</strong></Link>
+              <span className="admin-panel-text"> — {item.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </RoleDashboard>
   );

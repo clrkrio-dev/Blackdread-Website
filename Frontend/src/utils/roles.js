@@ -13,6 +13,12 @@ export function dashboardPathForRole(role) {
   return ROLE_HOME[role] || ROLE_HOME.CUSTOMER;
 }
 
+export function profilePathForRole(role) {
+  if (role === 'ADMIN') return '/admin/profile';
+  if (role === 'OWNER') return '/dashboard/owner/profile';
+  return '/dashboard/customer/profile';
+}
+
 // Human-readable profile details per role (shown on each role's Profile page).
 export const ROLE_DETAILS = {
   CUSTOMER: {
@@ -45,7 +51,7 @@ export const ROLE_DETAILS = {
 
 export const CUSTOMER_MENU = [
   { label: 'Dashboard', to: '/dashboard/customer', end: true },
-  { label: 'Shop', to: '/shop' },
+  { label: 'Shop', to: '/dashboard/customer/shop' },
   { label: 'My Orders', to: '/dashboard/customer/orders' },
   { label: 'Profile', to: '/dashboard/customer/profile' },
 ];

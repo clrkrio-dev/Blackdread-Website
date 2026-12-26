@@ -9,7 +9,6 @@ import { peso } from '../../utils/format';
 import { useAuth } from '../../hooks/useAuth';
 import { api } from '../../utils/api';
 import { createOrder, createOrderPayment } from '../../services/orders';
-import { getProduct } from '../../data/products';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
@@ -65,21 +64,27 @@ export default function CartDrawer() {
     setPlacing(true);
     setCheckoutError('');
     try {
-      const { data } = await api.get('/api/products', { params: { activeOnly: false, limit: 1000 } });
+      // Resolve cart lines (slug + size/color snapshot) to real DB variant IDs.
+      const { data } = await api.get('/api/products', { params: { activeOnly: true, limit: 1000 } });
       const normSize = (s) => (s === 'One size' ? 'ONE' : s);
       const byKey = new Map();
+      const bySlugSize = new Map();
       const bySlugColor = new Map();
       for (const p of data?.products || []) {
         for (const v of p.variants || []) {
-          byKey.set(`${p.slug}|${normSize(v.size)}|${v.color}`, v.id);
+          const size = normSize(v.size);
+          byKey.set(`${p.slug}|${size}|${v.color}`, v.id);
+          if (!bySlugSize.has(`${p.slug}|${size}`)) bySlugSize.set(`${p.slug}|${size}`, v.id);
           if (!bySlugColor.has(`${p.slug}|${v.color}`)) bySlugColor.set(`${p.slug}|${v.color}`, v.id);
         }
       }
       const orderItems = items.map((item) => {
-        const local = getProduct(item.id);
-        const variantId = byKey.get(`${item.id}|${normSize(item.size)}|${local?.cname}`)
-          || (local?.one ? bySlugColor.get(`${item.id}|${local?.cname}`) : undefined);
-        if (!variantId) throw new Error(`${local?.name || item.id} (${item.size}) is no longer available.`);
+        const size = normSize(item.size);
+        const color = item.cname || '';
+        const variantId = byKey.get(`${item.id}|${size}|${color}`)
+          || bySlugSize.get(`${item.id}|${size}`)
+          || (item.one ? bySlugColor.get(`${item.id}|${color}`) : undefined);
+        if (!variantId) throw new Error(`${item.name || item.id} (${item.size}) is no longer available.`);
         return { variantId, quantity: item.qty };
       });
 

@@ -11,21 +11,28 @@ export function CartProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
-  // keep the bag between visits
+  // keep the bag between visits (store snapshot so cart works for DB-backed products too)
   useEffect(() => {
     writeJSON(
       STORAGE_KEY,
-      items.map(({ id, size, qty }) => ({ id, size, qty })),
+      items.map(({ id, size, qty, name, price, cat, cname, one, image, type, color, ink, print, productId }) => ({
+        id, size, qty, name, price, cat, cname, one, image, type, color, ink, print, productId,
+      })),
     );
   }, [items]);
 
   const openBag = useCallback(() => setIsOpen(true), []);
   const closeBag = useCallback(() => setIsOpen(false), []);
 
-  const addItem = useCallback((id, size) => {
-    dispatch({ type: 'add', id, size });
-    const product = getProduct(id);
-    setAnnouncement(`${product.name}, ${product.cname}, added to bag`);
+  const addItem = useCallback((productOrId, size) => {
+    const product = typeof productOrId === 'object' && productOrId
+      ? productOrId
+      : (() => { try { return getProduct(productOrId); } catch { return null; } })();
+    const id = typeof productOrId === 'object' && productOrId ? productOrId.id : productOrId;
+    if (!id) return;
+    dispatch({ type: 'add', id, size, product });
+    const name = product?.name || id;
+    setAnnouncement(`${name}, ${product?.cname || size}, added to bag`);
     setIsOpen(true);
   }, []);
 
@@ -36,7 +43,7 @@ export function CartProvider({ children }) {
 
   const value = useMemo(() => {
     const count = items.reduce((sum, i) => sum + i.qty, 0);
-    const subtotal = items.reduce((sum, i) => sum + getProduct(i.id).price * i.qty, 0);
+    const subtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * i.qty, 0);
     return { items, count, subtotal, isOpen, announcement, addItem, increment, decrement, remove, clearBag, openBag, closeBag };
   }, [items, isOpen, announcement, addItem, increment, decrement, remove, clearBag, openBag, closeBag]);
 

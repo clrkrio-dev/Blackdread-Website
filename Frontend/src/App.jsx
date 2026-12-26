@@ -11,6 +11,7 @@ import RegisterPage from './pages/Register';
 import CustomerDashboard from './pages/customer/CustomerDashboard';
 import CustomerOrders from './pages/customer/CustomerOrders';
 import CustomerProfile from './pages/customer/CustomerProfile';
+import CustomerShop from './pages/customer/CustomerShop';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -59,6 +60,7 @@ export default function App() {
 
             {/* CUSTOMER only */}
             <Route path="/dashboard/customer" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerDashboard /></ProtectedRoute>)} />
+            <Route path="/dashboard/customer/shop" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerShop /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/orders" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerOrders /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/profile" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProfile /></ProtectedRoute>)} />
 

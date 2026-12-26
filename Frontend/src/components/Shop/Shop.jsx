@@ -6,7 +6,7 @@ import { CATEGORIES, PRODUCTS } from '../../data/products';
 import { fetchCatalog } from '../../services/catalog';
 import './Shop.css';
 
-export default function Shop() {
+export default function Shop({ embedded = false }) {
   const [params] = useSearchParams();
   const catParam = params.get('cat');
   // category tiles on the landing page link here as /shop?cat=Hoodies; once the
@@ -32,19 +32,30 @@ export default function Shop() {
     [products, category],
   );
 
-  return (
-    <section className="sec" id="shop">
-      <div className="wrap">
+  const content = (
+    <>
+      {!embedded && (
         <div className="sec-head">
           <h2 className="h-xl fuzz">Shop</h2>
           <p className="mono sec-meta">{visible.length} pieces / Drop 01</p>
         </div>
-        <FilterBar categories={categories} value={category} onChange={setPicked} />
-        <div className="grid">
-          {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+      )}
+      <FilterBar categories={categories} value={category} onChange={setPicked} />
+      {embedded && <p className="mono sec-meta" style={{ marginBottom: '1rem' }}>{visible.length} pieces / Drop 01</p>}
+      <div className="grid">
+        {visible.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </>
+  );
+
+  if (embedded) return <div className="shop-embedded">{content}</div>;
+
+  return (
+    <section className="sec" id="shop">
+      <div className="wrap">
+        {content}
       </div>
     </section>
   );
