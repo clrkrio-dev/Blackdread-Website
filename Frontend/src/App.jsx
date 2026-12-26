@@ -6,12 +6,15 @@ import Landing from './pages/Landing';
 import ShopPage from './pages/Shop';
 import DetailsPage from './pages/Details';
 import AboutPage from './pages/About';
+import ProductDetailsPage from './pages/ProductDetails';
 import LoginPage from './pages/Login';
 import RegisterPage from './pages/Register';
 import CustomerDashboard from './pages/customer/CustomerDashboard';
 import CustomerOrders from './pages/customer/CustomerOrders';
 import CustomerProfile from './pages/customer/CustomerProfile';
 import CustomerShop from './pages/customer/CustomerShop';
+import CustomerCategories from './pages/customer/CustomerCategories';
+import CustomerWishlist from './pages/customer/CustomerWishlist';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -61,6 +64,8 @@ export default function App() {
             {/* CUSTOMER only */}
             <Route path="/dashboard/customer" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerDashboard /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/shop" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerShop /></ProtectedRoute>)} />
+            <Route path="/dashboard/customer/categories" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerCategories /></ProtectedRoute>)} />
+            <Route path="/dashboard/customer/wishlist" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerWishlist /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/orders" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerOrders /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/profile" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProfile /></ProtectedRoute>)} />
 
@@ -86,6 +91,7 @@ export default function App() {
             <Route path="/dashboard/owner/profile" element={(<ProtectedRoute roles={['OWNER']}><OwnerProfile /></ProtectedRoute>)} />
 
             <Route path="/shop" element={<ShopPage />} />
+            <Route path="/product/:slug" element={<ProductDetailsPage />} />
             <Route path="/details" element={<DetailsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/login" element={<LoginPage />} />

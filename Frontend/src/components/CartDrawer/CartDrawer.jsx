@@ -25,6 +25,8 @@ export default function CartDrawer() {
     recipient: '', phone: '', addressLine: '', barangay: '', city: '', province: '', postalCode: '',
   });
   const [provider, setProvider] = useState('CASH_ON_DELIVERY');
+  const [discountCode, setDiscountCode] = useState('');
+  const [discountMsg, setDiscountMsg] = useState('');
 
   // Shipping fees come from store settings (editable by admin/owner).
   useEffect(() => {
@@ -54,6 +56,8 @@ export default function CartDrawer() {
       setPlacedOrder('');
       setCheckoutOpen(false);
       setCheckoutError('');
+      setDiscountCode('');
+      setDiscountMsg('');
     }
   }, [isOpen]);
 
@@ -218,11 +222,20 @@ export default function CartDrawer() {
                     <label className="checkout-field"><span className="mono">Postal code *</span><input required value={address.postalCode} onChange={setField('postalCode')} /></label>
                   </div>
                   <label className="checkout-field"><span className="mono">Province *</span><input required value={address.province} onChange={setField('province')} /></label>
+                  <label className="checkout-field"><span className="mono">Discount code</span>
+                    <input value={discountCode} onChange={(e) => { setDiscountCode(e.target.value); setDiscountMsg(''); }} placeholder="Enter code" />
+                  </label>
+                  {discountCode.trim() && (
+                    <p className="mono dim" style={{ fontSize: '.72rem' }}>
+                      {discountMsg || 'Discount codes are not active for this drop yet.'}
+                    </p>
+                  )}
                   <label className="checkout-field"><span className="mono">Payment</span>
                     <select value={provider} onChange={(e) => setProvider(e.target.value)}>
-                      <option value="CASH_ON_DELIVERY">Cash on delivery</option>
-                      <option value="PAYMONGO">PayMongo</option>
-                      <option value="BANK_TRANSFER">Bank transfer</option>
+                      <option value="CASH_ON_DELIVERY">Cash on Delivery</option>
+                      <option value="GCASH">GCash</option>
+                      <option value="MAYA">Maya</option>
+                      <option value="ONLINE_BANKING">Online banking</option>
                     </select>
                   </label>
                   {checkoutError && <p className="note checkout-error" role="alert">{checkoutError}</p>}
@@ -237,6 +250,7 @@ export default function CartDrawer() {
             {placedOrder ? (
               <>
                 <p>Order {placedOrder} placed. Thank you.</p>
+                <p className="mono dim" style={{ marginTop: '.5rem' }}>Payment method recorded. You’ll see confirmation in My Orders.</p>
                 <Button to="/dashboard/customer/orders" onClick={closeBag}>
                   View my orders
                 </Button>

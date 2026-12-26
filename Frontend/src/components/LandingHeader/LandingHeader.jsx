@@ -76,6 +76,21 @@ export default function LandingHeader({ menuKicker = 'Menu', menuGroups = null }
         </button>
       );
     }
+    if (item.action === 'openBag') {
+      return (
+        <button
+          key={item.label}
+          type="button"
+          className="landing-menu-item"
+          onClick={() => {
+            setMenuOpen(false);
+            openBag();
+          }}
+        >
+          <span>{item.label}</span>
+        </button>
+      );
+    }
     const to = item.to || item.href;
     return (
       <NavLink

@@ -94,7 +94,7 @@ export const orderCreateSchema = z.object({
 });
 
 export const paymentCreateSchema = z.object({
-  provider: z.enum(["PAYMONGO", "CASH_ON_DELIVERY", "BANK_TRANSFER", "OTHER"]).optional().default("CASH_ON_DELIVERY"),
+  provider: z.enum(["PAYMONGO", "CASH_ON_DELIVERY", "BANK_TRANSFER", "GCASH", "MAYA", "ONLINE_BANKING", "OTHER"]).optional().default("CASH_ON_DELIVERY"),
   idempotencyKey: z.string().trim().min(1).max(120).optional(),
 });
 

@@ -13,6 +13,8 @@ export default function Shop({ embedded = false }) {
   // visitor picks a filter themselves, their pick wins over the URL value
   const [picked, setPicked] = useState(null);
   const [products, setProducts] = useState(PRODUCTS);
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('featured');
 
   useEffect(() => {
     let alive = true;
@@ -27,10 +29,19 @@ export default function Shop({ embedded = false }) {
 
   const category = picked ?? ((categories.includes(catParam) ? catParam : null) ?? (CATEGORIES.includes(catParam) ? catParam : 'All'));
 
-  const visible = useMemo(
-    () => products.filter((p) => category === 'All' || p.cat === category),
-    [products, category],
-  );
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = products.filter((p) => category === 'All' || p.cat === category);
+    if (q) {
+      list = list.filter((p) =>
+        [p.name, p.cat, p.note, p.cname].some((v) => String(v || '').toLowerCase().includes(q)),
+      );
+    }
+    if (sort === 'price-asc') list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
+    if (sort === 'price-desc') list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+    if (sort === 'name') list = [...list].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    return list;
+  }, [products, category, query, sort]);
 
   const content = (
     <>
@@ -40,6 +51,28 @@ export default function Shop({ embedded = false }) {
           <p className="mono sec-meta">{visible.length} pieces / Drop 01</p>
         </div>
       )}
+      <div className="shop-controls" style={{ display: 'flex', gap: '.75rem', flexWrap: 'wrap', alignItems: 'end', marginBottom: '1rem' }}>
+        <label className="mono" style={{ display: 'grid', gap: '.35rem', fontSize: '.72rem', flex: '1 1 220px' }}>
+          Search
+          <input
+            className="admin-input"
+            type="search"
+            placeholder="Search clothing..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search products"
+          />
+        </label>
+        <label className="mono" style={{ display: 'grid', gap: '.35rem', fontSize: '.72rem', width: '220px' }}>
+          Sort by
+          <select className="admin-input" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
       <FilterBar categories={categories} value={category} onChange={setPicked} />
       {embedded && <p className="mono sec-meta" style={{ marginBottom: '1rem' }}>{visible.length} pieces / Drop 01</p>}
       <div className="grid">
@@ -47,6 +80,7 @@ export default function Shop({ embedded = false }) {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
+      {visible.length === 0 && <p className="mono dim" style={{ marginTop: '1rem' }}>No products match your search.</p>}
     </>
   );
 

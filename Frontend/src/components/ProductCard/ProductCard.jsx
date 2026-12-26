@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Button from '../Button/Button';
 import ProductVisual from '../ProductVisual/ProductVisual';
 import SizePicker from '../SizePicker/SizePicker';
@@ -34,14 +35,14 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="card">
-      <div className="stage">
+      <Link className="stage" to={`/product/${product.id}`} aria-label={`View ${product.name}`}>
         <ProductVisual product={product} />
         {product.flag && <span className="flag">{product.flag}</span>}
-      </div>
+      </Link>
 
       <div className="info">
         <div className="row">
-          <h3 className="pname">{product.name}</h3>
+          <h3 className="pname"><Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link></h3>
           <p className="price">{peso(product.price)}</p>
         </div>
         <p className="mono meta">

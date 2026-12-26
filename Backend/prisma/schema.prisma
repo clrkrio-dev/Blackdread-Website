@@ -36,6 +36,9 @@ enum PaymentProvider {
   PAYMONGO
   CASH_ON_DELIVERY
   BANK_TRANSFER
+  GCASH
+  MAYA
+  ONLINE_BANKING
   OTHER
 }
 

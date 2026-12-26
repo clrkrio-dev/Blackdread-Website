@@ -50,10 +50,12 @@ export const ROLE_DETAILS = {
 };
 
 export const CUSTOMER_MENU = [
-  { label: 'Dashboard', to: '/dashboard/customer', end: true },
+  { label: 'Home', to: '/dashboard/customer', end: true },
   { label: 'Shop', to: '/dashboard/customer/shop' },
-  { label: 'My Orders', to: '/dashboard/customer/orders' },
-  { label: 'Profile', to: '/dashboard/customer/profile' },
+  { label: 'Categories', to: '/dashboard/customer/categories' },
+  { label: 'Wishlist', to: '/dashboard/customer/wishlist' },
+  { label: 'Cart', action: 'openBag' },
+  { label: 'My Account', to: '/dashboard/customer/profile' },
 ];
 
 export const ADMIN_MAIN_MENU = [
