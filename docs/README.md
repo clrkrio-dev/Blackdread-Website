@@ -7,7 +7,7 @@
 - Separate pages/routes: `/` landing, `/home` main dashboard, `/shop`, `/details`, `/about`, `/login`, `/register` (unknown routes redirect to `/`).
 - Dashboard (`/home`) is protected: unauthenticated users are redirected to `/login` and returned to their intended route after login/register.
 - Login + register pages added (cookie/session-based auth flow via API).
-- Role dashboards added with RBAC: `/home` redirects by role to `/dashboard/customer`, `/dashboard/admin`, or `/dashboard/owner` (route-guarded on frontend).
+- Role dashboards added with RBAC: `/home` redirects by role to `/dashboard/customer`, `/admin`, or `/dashboard/owner`; each role is guarded to its own dashboard base only (route-guarded on frontend).
 - Shop catalog aligned to backend: frontend loads `/api/products` (merged with local visual fields) with fallback to static catalog.
 - All footers unified to the landing footer style (wordmark + horizontal Instagram / Facebook / Contact links).
 - Favicon/icon links fixed and added (`favicon-16/32.png`, `apple-touch-icon.png`, `theme-color`).
@@ -84,7 +84,7 @@ Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`
 ### Auth / security
 - Session auth: `httpOnly` `bd_session` cookie (server-side in-memory session; 7-day TTL). Use `credentials: true` / `withCredentials` from the frontend.
 - `GET /api/auth/me` requires a valid session (`401` when not signed in).
-- Admin-protected routes require a signed-in `ADMIN` or `OWNER` user (`requireAdmin` resolves session; returns `401` unauthenticated / `403` non-admin).
+- Admin-protected routes (catalog/inventory operations) require a signed-in `ADMIN` user (`requireAdmin` resolves session; returns `401` unauthenticated / `403` non-admin).
 - Auth endpoints are rate-limited (`/api/auth`, 100 req / 15 min).
 - Global middleware: `helmet`, CORS, JSON body parser (`1mb`), cookie parser, 404 handler, error handler.
 
@@ -109,6 +109,10 @@ Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`
 | POST | `/api/products/:productId/variants` | Admin | Create product variant. |
 | PATCH | `/api/variants/:id` | Admin | Update variant. |
 | PATCH | `/api/inventory/:variantId` | Admin | Adjust inventory (`quantityChange`, `note`); records inventory movement. |
+| GET | `/api/admin/analytics` | Admin | Aggregated analytics (catalog, stock, categories, users, orders, payments, recent movements, low stock). |
+| GET | `/api/admin/customers` | Admin | Customer accounts (query: `page`, `limit`, `search`, `role`). |
+| GET | `/api/admin/orders` | Admin | Orders list with customer/items (query: `page`, `limit`, `status`). |
+| GET | `/api/admin/payments` | Admin | Payments list with order reference (query: `page`, `limit`, `status`). |
 
 ### Response / error shape
 - Success: `{ "success": true, ... }` (data/list payload varies by endpoint).

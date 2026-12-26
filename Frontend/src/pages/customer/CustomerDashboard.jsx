@@ -1,13 +1,8 @@
-import RoleDashboard from '../components/Dashboard/RoleDashboard';
-import { useAuth } from '../hooks/useAuth';
+import RoleDashboard from '../../components/Dashboard/RoleDashboard';
+import { useAuth } from '../../hooks/useAuth';
+import { CUSTOMER_MENU } from '../../utils/roles';
 
-const MENU = [
-  { label: 'Dashboard', to: '/dashboard/customer', end: true },
-  { label: 'Shop', to: '/shop' },
-  { label: 'My Orders', to: '/dashboard/customer/orders' },
-  { label: 'Profile', to: '/dashboard/customer/profile' },
-];
-
+// Customer dashboard (CUSTOMER only): own account, orders, and shopping.
 export default function CustomerDashboard() {
   const { user } = useAuth();
   return (
@@ -15,7 +10,7 @@ export default function CustomerDashboard() {
       panelLabel="CUSTOMER PANEL"
       title="My Dashboard"
       subtitle="Manage your account, orders, and shopping activity."
-      menu={MENU}
+      menu={CUSTOMER_MENU}
     >
       <div className="admin-panel">
         <h2 className="admin-panel-title">Welcome{user?.name ? `, ${user.name}` : ''}</h2>

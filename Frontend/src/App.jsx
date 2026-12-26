@@ -8,9 +8,9 @@ import DetailsPage from './pages/Details';
 import AboutPage from './pages/About';
 import LoginPage from './pages/Login';
 import RegisterPage from './pages/Register';
-import CustomerDashboard from './pages/CustomerDashboard';
-import CustomerOrders from './pages/CustomerOrders';
-import CustomerProfile from './pages/CustomerProfile';
+import CustomerDashboard from './pages/customer/CustomerDashboard';
+import CustomerOrders from './pages/customer/CustomerOrders';
+import CustomerProfile from './pages/customer/CustomerProfile';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -21,24 +21,30 @@ import AdminCustomers from './pages/admin/AdminCustomers';
 import AdminAnalytics from './pages/admin/AdminAnalytics';
 import AdminSettings from './pages/admin/AdminSettings';
 import AdminProfile from './pages/admin/AdminProfile';
-import OwnerDashboard from './pages/OwnerDashboard';
-import OwnerProfile from './pages/OwnerProfile';
+import OwnerDashboard from './pages/owner/OwnerDashboard';
+import OwnerAnalytics from './pages/owner/OwnerAnalytics';
+import OwnerOrders from './pages/owner/OwnerOrders';
+import OwnerPayments from './pages/owner/OwnerPayments';
+import OwnerCustomers from './pages/owner/OwnerCustomers';
+import OwnerSettings from './pages/owner/OwnerSettings';
+import OwnerProfile from './pages/owner/OwnerProfile';
 import DashboardRedirect from './pages/DashboardRedirect';
 import LogoutPage from './pages/Logout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import CartDrawer from './components/CartDrawer/CartDrawer';
 import LiveRegion from './components/LiveRegion/LiveRegion';
 
-// "/" is the landing page. "/home" redirects to the signed-in user's
-// role dashboard (customer/admin/owner). Public pages and auth pages remain
-// accessible; role dashboards are protected by RBAC.
+// "/" is the landing page. Each role has its own dashboard base and pages,
+// guarded to that single role (wrong role -> own dashboard via /home):
+//   CUSTOMER -> /dashboard/customer/*
+//   ADMIN    -> /admin/*
+//   OWNER    -> /dashboard/owner/*
+// Public pages (shop/details/about) and auth pages stay accessible to all.
 export default function App() {
   return (
     <CartProvider>
       <AuthProvider>
         <SvgDefs />
-        {/* the drawer and live region sit inside the router too: the drawer's
-            "Browse Drop 01" button is a router link (to="/shop") */}
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Landing />} />
@@ -50,22 +56,33 @@ export default function App() {
                 </ProtectedRoute>
               )}
             />
+
+            {/* CUSTOMER only */}
             <Route path="/dashboard/customer" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerDashboard /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/orders" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerOrders /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/profile" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProfile /></ProtectedRoute>)} />
-            <Route path="/dashboard/admin" element={<Navigate to="/admin" replace />} />
-            <Route path="/admin" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminDashboard /></ProtectedRoute>)} />
-            <Route path="/admin/products" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminProducts /></ProtectedRoute>)} />
-            <Route path="/admin/categories" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminCategories /></ProtectedRoute>)} />
-            <Route path="/admin/inventory" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminInventory /></ProtectedRoute>)} />
-            <Route path="/admin/orders" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminOrders /></ProtectedRoute>)} />
-            <Route path="/admin/payments" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminPayments /></ProtectedRoute>)} />
-            <Route path="/admin/customers" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminCustomers /></ProtectedRoute>)} />
-            <Route path="/admin/analytics" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminAnalytics /></ProtectedRoute>)} />
-            <Route path="/admin/settings" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminSettings /></ProtectedRoute>)} />
-            <Route path="/admin/profile" element={(<ProtectedRoute roles={['ADMIN', 'OWNER']}><AdminProfile /></ProtectedRoute>)} />
+
+            {/* ADMIN only */}
+            <Route path="/admin" element={(<ProtectedRoute roles={['ADMIN']}><AdminDashboard /></ProtectedRoute>)} />
+            <Route path="/admin/products" element={(<ProtectedRoute roles={['ADMIN']}><AdminProducts /></ProtectedRoute>)} />
+            <Route path="/admin/categories" element={(<ProtectedRoute roles={['ADMIN']}><AdminCategories /></ProtectedRoute>)} />
+            <Route path="/admin/inventory" element={(<ProtectedRoute roles={['ADMIN']}><AdminInventory /></ProtectedRoute>)} />
+            <Route path="/admin/orders" element={(<ProtectedRoute roles={['ADMIN']}><AdminOrders /></ProtectedRoute>)} />
+            <Route path="/admin/payments" element={(<ProtectedRoute roles={['ADMIN']}><AdminPayments /></ProtectedRoute>)} />
+            <Route path="/admin/customers" element={(<ProtectedRoute roles={['ADMIN']}><AdminCustomers /></ProtectedRoute>)} />
+            <Route path="/admin/analytics" element={(<ProtectedRoute roles={['ADMIN']}><AdminAnalytics /></ProtectedRoute>)} />
+            <Route path="/admin/settings" element={(<ProtectedRoute roles={['ADMIN']}><AdminSettings /></ProtectedRoute>)} />
+            <Route path="/admin/profile" element={(<ProtectedRoute roles={['ADMIN']}><AdminProfile /></ProtectedRoute>)} />
+
+            {/* OWNER only */}
             <Route path="/dashboard/owner" element={(<ProtectedRoute roles={['OWNER']}><OwnerDashboard /></ProtectedRoute>)} />
+            <Route path="/dashboard/owner/analytics" element={(<ProtectedRoute roles={['OWNER']}><OwnerAnalytics /></ProtectedRoute>)} />
+            <Route path="/dashboard/owner/orders" element={(<ProtectedRoute roles={['OWNER']}><OwnerOrders /></ProtectedRoute>)} />
+            <Route path="/dashboard/owner/payments" element={(<ProtectedRoute roles={['OWNER']}><OwnerPayments /></ProtectedRoute>)} />
+            <Route path="/dashboard/owner/customers" element={(<ProtectedRoute roles={['OWNER']}><OwnerCustomers /></ProtectedRoute>)} />
+            <Route path="/dashboard/owner/settings" element={(<ProtectedRoute roles={['OWNER']}><OwnerSettings /></ProtectedRoute>)} />
             <Route path="/dashboard/owner/profile" element={(<ProtectedRoute roles={['OWNER']}><OwnerProfile /></ProtectedRoute>)} />
+
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/details" element={<DetailsPage />} />
             <Route path="/about" element={<AboutPage />} />

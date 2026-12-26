@@ -6,6 +6,7 @@ import { rateLimit } from "express-rate-limit";
 
 import authRouter from "./routes/auth.js";
 import dashboardRouter from "./routes/dashboard.js";
+import adminRoutes from "./routes/admin.routes.js";
 import productRoutes from "./routes/product.routes.js";
 import variantRoutes from "./routes/variant.routes.js";
 import inventoryRoutes from "./routes/inventory.routes.js";
@@ -46,6 +47,9 @@ app.use(
 
 // Role-based dashboards (RBAC)
 app.use("/api/dashboard", dashboardRouter);
+
+// Admin data (customers / orders / payments / analytics) — ADMIN only
+app.use("/api/admin", adminRoutes);
 
 // API routes
 app.use("/api/products", productRoutes);

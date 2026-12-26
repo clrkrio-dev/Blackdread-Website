@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { dashboardPathForRole } from '../components/ProtectedRoute/ProtectedRoute';
+import { dashboardPathForRole } from '../utils/roles';
 
 // /home lands here: send the signed-in user to their role dashboard.
 export default function DashboardRedirect() {

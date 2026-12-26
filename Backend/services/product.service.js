@@ -8,20 +8,20 @@ export async function createProduct(data) {
       data: {
         name: data.name,
         slug: data.slug,
-        description: data.description,
+        description: data.description || null,
         category: data.category,
 
-        price: new Prisma.Decimal(data.price.toFixed(2)),
+        price: new Prisma.Decimal(Number(data.price).toFixed(2)),
 
-        isActive: data.isActive,
-        isFeatured: data.isFeatured,
+        isActive: data.isActive ?? true,
+        isFeatured: data.isFeatured ?? false,
 
         images: {
-          create: data.images,
+          create: data.images || [],
         },
 
         variants: {
-          create: data.variants.map((variant) => ({
+          create: (data.variants || []).map((variant) => ({
             sku: variant.sku,
             size: variant.size,
             color: variant.color,
@@ -153,14 +153,19 @@ export async function getProductById(id) {
 }
 
 export async function updateProduct(id, data) {
+  const allowed = ["name", "slug", "description", "category", "isActive", "isFeatured"];
+  const scalar = Object.fromEntries(
+    allowed.filter((key) => data[key] !== undefined).map((key) => [key, data[key]])
+  );
+
   return prisma.product.update({
     where: { id },
 
     data: {
-      ...data,
+      ...scalar,
 
       ...(data.price !== undefined && {
-        price: new Prisma.Decimal(data.price.toFixed(2)),
+        price: new Prisma.Decimal(Number(data.price).toFixed(2)),
       }),
     },
 

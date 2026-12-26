@@ -111,9 +111,11 @@ Login page: `/login`
 - `GET /api/dashboard` (role-aware, auth required)
 - `GET /api/dashboard/customer|admin|owner` (RBAC)
 - `GET /api/products`, `GET /api/products/:id`
-- `POST/PATCH/DELETE /api/products` (ADMIN/OWNER)
-- `POST /api/products/:productId/variants`, `PATCH /api/variants/:id` (ADMIN/OWNER)
-- `PATCH /api/inventory/:variantId` (ADMIN/OWNER)
+- `POST/PATCH/DELETE /api/products` (ADMIN)
+- `POST /api/products/:productId/variants`, `PATCH /api/variants/:id` (ADMIN)
+- `PATCH /api/inventory/:variantId` (ADMIN)
+- `GET /api/admin/analytics` (ADMIN) — aggregated store analytics
+- `GET /api/admin/customers|orders|payments` (ADMIN) — admin tab data
 
 ## Useful backend commands
 

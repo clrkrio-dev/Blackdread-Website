@@ -7,7 +7,15 @@ const normalizeEmail = (email) => email.trim().toLowerCase();
 
 export function toPublicUser(user) {
   if (!user) return null;
-  return { id: user.id, name: user.name, email: user.email, role: user.role ?? 'CUSTOMER' };
+  const iso = (v) => (v instanceof Date ? v.toISOString() : v ?? null);
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role ?? 'CUSTOMER',
+    createdAt: iso(user.createdAt),
+    updatedAt: iso(user.updatedAt),
+  };
 }
 
 export async function createUser({ name, email, password, role = 'CUSTOMER' }) {

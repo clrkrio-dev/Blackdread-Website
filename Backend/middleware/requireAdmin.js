@@ -2,7 +2,9 @@ import { SESSION_COOKIE } from "./auth.js";
 import { getSession } from "../stores/sessions.js";
 import { findById, toPublicUser } from "../stores/users.js";
 
-// Resolves the session (if auth middleware didn't already) then requires ADMIN.
+// Resolves the session (if auth middleware didn't already) then requires
+// the ADMIN role only (catalog/inventory operations are admin-responsibility;
+// OWNER uses its own dashboard endpoints, CUSTOMER has no admin access).
 export async function requireAdmin(req, res, next) {
   try {
     if (!req.user) {
@@ -25,7 +27,7 @@ export async function requireAdmin(req, res, next) {
     });
   }
 
-  if (!["ADMIN", "OWNER"].includes(req.user.role)) {
+  if (req.user.role !== "ADMIN") {
     return res.status(403).json({
       success: false,
       message: "Administrator access required.",

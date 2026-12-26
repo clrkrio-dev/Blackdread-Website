@@ -1,12 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import PageShell from '../PageShell/PageShell';
 import { useAuth } from '../../hooks/useAuth';
-
-export function dashboardPathForRole(role) {
-  if (role === 'OWNER') return '/dashboard/owner';
-  if (role === 'ADMIN') return '/admin';
-  return '/dashboard/customer';
-}
+import { dashboardPathForRole } from '../../utils/roles';
 
 // Guards a page behind sign-in and (optionally) specific roles.
 // - loading: show a checking message

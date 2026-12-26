@@ -11,7 +11,7 @@ function dashboardPayload(role) {
       ...common,
       dashboard: "owner",
       title: "Owner Dashboard",
-      capabilities: ["Manage business overview", "Manage admins and customers", "View all orders and revenue", "Manage products and inventory"],
+      capabilities: ["Manage business overview", "View analytics and revenue", "Review all orders and payments", "Oversee customers and settings"],
     };
   }
   if (role === "ADMIN") {
