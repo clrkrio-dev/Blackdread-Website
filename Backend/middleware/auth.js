@@ -20,7 +20,7 @@ export function sessionCookieOptions(maxAge) {
 export async function requireAuth(req, res, next) {
   try {
     const token = req.cookies?.[SESSION_COOKIE];
-    const session = getSession(token);
+    const session = await getSession(token);
     const user = session ? await findById(session.userId) : null;
     if (!user) {
       return res.status(401).json({ success: false, message: 'Not signed in.' });

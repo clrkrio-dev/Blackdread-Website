@@ -31,6 +31,7 @@ export default function AdminProducts() {
   const [error, setError] = useState('');
   const [confirmArchiveId, setConfirmArchiveId] = useState(null);
   const [expanded, setExpanded] = useState(false);
+  const [page, setPage] = useState(1);
 
   const { data, loading, error: loadError, reload } = useAdminFetch(
     () => fetchProductsAdmin({ search }),
@@ -45,7 +46,13 @@ export default function AdminProducts() {
   const visible = effectiveCategory === 'All'
     ? products
     : products.filter((p) => p.category === effectiveCategory);
-  const visibleRows = expanded ? visible : visible.slice(0, 5);
+  // Pagination over the full filtered catalog (fetched up to the API cap),
+  // with the preview toggle applied within the current page.
+  const PAGE_SIZE = 10;
+  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const effectivePage = Math.min(page, totalPages);
+  const paged = visible.slice((effectivePage - 1) * PAGE_SIZE, effectivePage * PAGE_SIZE);
+  const visibleRows = expanded ? paged : paged.slice(0, 5);
 
   const set = (key) => (e) => setForm((f) => ({
     ...f,
@@ -146,9 +153,9 @@ export default function AdminProducts() {
 
   return (
     <AdminLayout title="Products" subtitle="Manage products in the catalog â€” create, edit, and archive.">
-      <form className="admin-toolbar" onSubmit={(e) => { e.preventDefault(); setSearch(searchInput.trim()); }}>
+      <form className="admin-toolbar" onSubmit={(e) => { e.preventDefault(); setSearch(searchInput.trim()); setPage(1); }}>
         <input className="admin-input" type="search" placeholder="Search productsâ€¦" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} aria-label="Search products" />
-        <select className="admin-select" value={effectiveCategory} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">
+        <select className="admin-select" value={effectiveCategory} onChange={(e) => { setCategory(e.target.value); setPage(1); }} aria-label="Filter by category">
           {categories.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
         <button type="submit" className="admin-btn admin-btn-ghost admin-btn-sm">Search</button>
@@ -233,7 +240,12 @@ export default function AdminProducts() {
             </tbody>
           </table>
         </div>
-        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={visible.length} />
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={paged.length} />
+        <div className="admin-pagination">
+          <button type="button" className="admin-btn admin-btn-ghost admin-btn-sm" disabled={effectivePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>Previous</button>
+          <span className="mono admin-pagination-info">Page {effectivePage} of {totalPages} · {visible.length} products</span>
+          <button type="button" className="admin-btn admin-btn-ghost admin-btn-sm" disabled={effectivePage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>Next</button>
+        </div>
         </>
       )}
     </AdminLayout>

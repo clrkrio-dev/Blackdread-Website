@@ -38,6 +38,8 @@ export function cartReducer(items, action) {
         .filter((i) => i.qty > 0);
     case 'remove':
       return items.filter((i) => i.key !== action.key);
+    case 'clear':
+      return [];
     default:
       return items;
   }

@@ -7,11 +7,14 @@ import { rateLimit } from "express-rate-limit";
 import authRouter from "./routes/auth.js";
 import dashboardRouter from "./routes/dashboard.js";
 import adminRoutes from "./routes/admin.routes.js";
+import ownerRoutes from "./routes/owner.routes.js";
+import orderRoutes from "./routes/orders.routes.js";
 import productRoutes from "./routes/product.routes.js";
 import variantRoutes from "./routes/variant.routes.js";
 import inventoryRoutes from "./routes/inventory.routes.js";
 
 import errorHandler from "./middleware/errorHandler.js";
+import { getSettings } from "./services/settings.service.js";
 
 const app = express();
 
@@ -28,6 +31,24 @@ app.use(
 
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
+
+// Public store settings for checkout (shipping threshold/fee, currency)
+app.get("/api/settings/store", async (req, res, next) => {
+  try {
+    const all = await getSettings();
+    const byKey = Object.fromEntries(all.map((s) => [s.key, s.value]));
+    res.json({
+      success: true,
+      data: {
+        currency: byKey.currency || "PHP",
+        free_shipping_threshold: Number(byKey.free_shipping_threshold || 3500),
+        shipping_fee: Number(byKey.shipping_fee || 150),
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -50,6 +71,12 @@ app.use("/api/dashboard", dashboardRouter);
 
 // Admin data (customers / orders / payments / analytics) — ADMIN only
 app.use("/api/admin", adminRoutes);
+
+// Owner data (same shapes as admin data) — OWNER only
+app.use("/api/owner", ownerRoutes);
+
+// Customer orders (signed-in users order for themselves)
+app.use("/api/orders", orderRoutes);
 
 // API routes
 app.use("/api/products", productRoutes);

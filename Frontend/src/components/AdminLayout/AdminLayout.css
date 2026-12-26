@@ -94,6 +94,9 @@
 .admin-table tr:last-child td { border-bottom: 0; }
 .admin-table .admin-cell-sub { display: block; margin-top: 4px; color: var(--dim); font-size: .72rem; }
 .admin-table-toggle-wrap { display: flex; justify-content: flex-end; margin: -6px 0 16px; }
+.admin-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: -6px 0 16px; flex-wrap: wrap; }
+.admin-pagination-info { color: var(--dim); font-size: .74rem; }
+.admin-btn:disabled { opacity: .45; cursor: not-allowed; }
 .admin-panel .admin-table-toggle-wrap { margin: 12px 0 0; }
 .admin-empty-cell { color: var(--dim); }
 

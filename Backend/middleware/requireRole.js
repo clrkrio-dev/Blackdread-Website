@@ -8,7 +8,7 @@ export function requireRole(...allowedRoles) {
     try {
       if (!req.user) {
         const token = req.cookies?.[SESSION_COOKIE];
-        const session = getSession(token);
+        const session = await getSession(token);
         const user = session ? await findById(session.userId) : null;
         if (user) {
           req.user = toPublicUser(user);

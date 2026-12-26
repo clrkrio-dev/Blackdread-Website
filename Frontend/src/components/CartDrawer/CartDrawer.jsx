@@ -6,16 +6,112 @@ import { useInert } from '../../hooks/useInert';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { FREE_SHIP } from '../../data/site';
 import { peso } from '../../utils/format';
+import { useAuth } from '../../hooks/useAuth';
+import { api } from '../../utils/api';
+import { createOrder, createOrderPayment } from '../../services/orders';
+import { getProduct } from '../../data/products';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
-  const { items, subtotal, isOpen, closeBag } = useCart();
+  const { items, subtotal, isOpen, closeBag, clearBag, remove } = useCart();
+  const { user } = useAuth();
   const drawerRef = useRef(null);
   const closeRef = useRef(null);
-  // the "checkout is not open" note is tied to the bag contents when shown;
-  // any bag change replaces `items`, which hides it again without an effect
-  const [noteItems, setNoteItems] = useState(null);
-  const showNote = noteItems !== null && noteItems === items;
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [placedOrder, setPlacedOrder] = useState('');
+  const [storeFees, setStoreFees] = useState({ threshold: FREE_SHIP, fee: 150 });
+  const [address, setAddress] = useState({
+    recipient: '', phone: '', addressLine: '', barangay: '', city: '', province: '', postalCode: '',
+  });
+  const [provider, setProvider] = useState('CASH_ON_DELIVERY');
+
+  // Shipping fees come from store settings (editable by admin/owner).
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let alive = true;
+    api.get('/api/settings/store')
+      .then(({ data }) => {
+        if (alive && data?.data) {
+          setStoreFees({
+            threshold: Number(data.data.free_shipping_threshold ?? FREE_SHIP),
+            fee: Number(data.data.shipping_fee ?? 150),
+          });
+        }
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [isOpen]);
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- prefill recipient from signed-in user
+    if (user?.name) setAddress((a) => (a.recipient ? a : { ...a, recipient: user.name }));
+  }, [user]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      // oxlint-disable-next-line react/set-state-in-effect -- reset transient checkout UI on close
+      setPlacedOrder('');
+      setCheckoutOpen(false);
+      setCheckoutError('');
+    }
+  }, [isOpen]);
+
+  const setField = (key) => (e) => setAddress((a) => ({ ...a, [key]: e.target.value }));
+
+  const placeOrder = async (e) => {
+    e.preventDefault();
+    setPlacing(true);
+    setCheckoutError('');
+    try {
+      const { data } = await api.get('/api/products', { params: { activeOnly: false, limit: 1000 } });
+      const normSize = (s) => (s === 'One size' ? 'ONE' : s);
+      const byKey = new Map();
+      const bySlugColor = new Map();
+      for (const p of data?.products || []) {
+        for (const v of p.variants || []) {
+          byKey.set(`${p.slug}|${normSize(v.size)}|${v.color}`, v.id);
+          if (!bySlugColor.has(`${p.slug}|${v.color}`)) bySlugColor.set(`${p.slug}|${v.color}`, v.id);
+        }
+      }
+      const orderItems = items.map((item) => {
+        const local = getProduct(item.id);
+        const variantId = byKey.get(`${item.id}|${normSize(item.size)}|${local?.cname}`)
+          || (local?.one ? bySlugColor.get(`${item.id}|${local?.cname}`) : undefined);
+        if (!variantId) throw new Error(`${local?.name || item.id} (${item.size}) is no longer available.`);
+        return { variantId, quantity: item.qty };
+      });
+
+      const order = await createOrder({
+        items: orderItems,
+        recipient: address.recipient.trim(),
+        phone: address.phone.trim(),
+        addressLine: address.addressLine.trim(),
+        barangay: address.barangay.trim() || null,
+        city: address.city.trim(),
+        province: address.province.trim(),
+        postalCode: address.postalCode.trim(),
+        country: 'Philippines',
+      });
+
+      // Payment record for the order; the order stands even if this fails.
+      try {
+        await createOrderPayment(order.id, { provider });
+      } catch {
+        // payment can be completed later; order is confirmed either way
+      }
+
+      if (typeof clearBag === 'function') clearBag();
+      else items.forEach((i) => remove(i.key));
+      setCheckoutOpen(false);
+      setPlacedOrder(order.orderNumber);
+    } catch (err) {
+      setCheckoutError(err.response?.data?.message || err.message || 'Could not place your order. Try again.');
+    } finally {
+      setPlacing(false);
+    }
+  };
 
   useInert(drawerRef, !isOpen); // a closed drawer can't be tabbed into
   useScrollLock(isOpen);
@@ -37,13 +133,15 @@ export default function CartDrawer() {
   }, [isOpen, closeBag]);
 
   const hasItems = items.length > 0;
-  const remaining = Math.max(0, FREE_SHIP - subtotal);
+  const remaining = Math.max(0, storeFees.threshold - subtotal);
   const shipMessage = !hasItems
-    ? `Free shipping over ${peso(FREE_SHIP)}`
+    ? `Free shipping over ${peso(storeFees.threshold)}`
     : remaining > 0
       ? `${peso(remaining)} away from free shipping`
       : 'Free shipping unlocked';
-  const progress = Math.min(100, (subtotal / FREE_SHIP) * 100);
+  const progress = Math.min(100, (subtotal / Math.max(1, storeFees.threshold)) * 100);
+  const shippingFee = !hasItems || remaining === 0 ? 0 : storeFees.fee;
+  const grandTotal = subtotal + shippingFee;
 
   return (
     <>
@@ -83,19 +181,69 @@ export default function CartDrawer() {
                 <span className="mono dim">Subtotal</span>
                 <strong>{peso(subtotal)}</strong>
               </div>
-              <p className="mono dim">Shipping and taxes are added at checkout.</p>
-              <Button onClick={() => setNoteItems(items)}>Checkout</Button>
-              {showNote && (
-                <p className="note">Online checkout is not open yet. Nothing has been ordered or charged.</p>
+              <div className="sub">
+                <span className="mono dim">Shipping</span>
+                <span>{shippingFee === 0 ? 'Free' : peso(shippingFee)}</span>
+              </div>
+              <div className="sub">
+                <span className="mono dim">Total</span>
+                <strong>{peso(grandTotal)}</strong>
+              </div>
+
+              {placedOrder ? (
+                <>
+                  <p className="note">Order {placedOrder} placed. View it in My Orders.</p>
+                  <Button to="/dashboard/customer/orders" onClick={closeBag}>View my orders</Button>
+                </>
+              ) : !user ? (
+                <>
+                  <p className="mono dim">Log in to place your order.</p>
+                  <Button to="/login" onClick={closeBag}>Log in to checkout</Button>
+                </>
+              ) : !checkoutOpen ? (
+                <Button onClick={() => { setCheckoutOpen(true); setCheckoutError(''); }}>Checkout</Button>
+              ) : (
+                <form className="checkout-form" onSubmit={placeOrder}>
+                  <label className="checkout-field"><span className="mono">Recipient *</span><input required value={address.recipient} onChange={setField('recipient')} /></label>
+                  <label className="checkout-field"><span className="mono">Phone *</span><input required value={address.phone} onChange={setField('phone')} /></label>
+                  <label className="checkout-field"><span className="mono">Address line *</span><input required value={address.addressLine} onChange={setField('addressLine')} /></label>
+                  <label className="checkout-field"><span className="mono">Barangay</span><input value={address.barangay} onChange={setField('barangay')} /></label>
+                  <div className="checkout-row">
+                    <label className="checkout-field"><span className="mono">City *</span><input required value={address.city} onChange={setField('city')} /></label>
+                    <label className="checkout-field"><span className="mono">Postal code *</span><input required value={address.postalCode} onChange={setField('postalCode')} /></label>
+                  </div>
+                  <label className="checkout-field"><span className="mono">Province *</span><input required value={address.province} onChange={setField('province')} /></label>
+                  <label className="checkout-field"><span className="mono">Payment</span>
+                    <select value={provider} onChange={(e) => setProvider(e.target.value)}>
+                      <option value="CASH_ON_DELIVERY">Cash on delivery</option>
+                      <option value="PAYMONGO">PayMongo</option>
+                      <option value="BANK_TRANSFER">Bank transfer</option>
+                    </select>
+                  </label>
+                  {checkoutError && <p className="note checkout-error" role="alert">{checkoutError}</p>}
+                  <Button type="submit" disabled={placing}>{placing ? 'Placing order…' : `Place order · ${peso(grandTotal)}`}</Button>
+                  <button type="button" className="mono checkout-cancel" onClick={() => setCheckoutOpen(false)}>Cancel</button>
+                </form>
               )}
             </div>
           </>
         ) : (
           <div className="empty">
-            <p>Your bag is empty.</p>
-            <Button to="/shop" variant="ghost" onClick={closeBag}>
-              Browse Drop 01
-            </Button>
+            {placedOrder ? (
+              <>
+                <p>Order {placedOrder} placed. Thank you.</p>
+                <Button to="/dashboard/customer/orders" onClick={closeBag}>
+                  View my orders
+                </Button>
+              </>
+            ) : (
+              <>
+                <p>Your bag is empty.</p>
+                <Button to="/shop" variant="ghost" onClick={closeBag}>
+                  Browse Drop 01
+                </Button>
+              </>
+            )}
           </div>
         )}
       </aside>

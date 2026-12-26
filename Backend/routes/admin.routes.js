@@ -5,6 +5,8 @@ import {
   getOrdersController,
   getPaymentsController,
   getAnalyticsController,
+  getSettingsController,
+  updateSettingController,
 } from "../controllers/admin.controller.js";
 
 import asyncHandler from "../middleware/asyncHandler.js";
@@ -19,5 +21,7 @@ router.get("/customers", asyncHandler(getCustomersController));
 router.get("/orders", asyncHandler(getOrdersController));
 router.get("/payments", asyncHandler(getPaymentsController));
 router.get("/analytics", asyncHandler(getAnalyticsController));
+router.get("/settings", asyncHandler(getSettingsController));
+router.put("/settings/:key", asyncHandler(updateSettingController));
 
 export default router;

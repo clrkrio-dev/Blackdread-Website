@@ -116,6 +116,9 @@ Login page: `/login`
 - `PATCH /api/inventory/:variantId` (ADMIN)
 - `GET /api/admin/analytics` (ADMIN) — aggregated store analytics
 - `GET /api/admin/customers|orders|payments` (ADMIN) — admin tab data
+- `GET /api/owner/analytics|orders|payments|customers|settings` (OWNER) — owner tab data
+- `GET/PATCH /api/admin/settings`, `PUT /api/{admin|owner}/settings/:key` — editable store settings
+- `POST /api/orders`, `GET /api/orders/mine`, `POST /api/orders/:id/payment` (signed-in) — checkout/orders; write APIs are zod-validated (400 on invalid input)
 
 ## Useful backend commands
 
@@ -130,7 +133,7 @@ npx prisma generate
 
 ## Notes
 
-- Auth users are DB-backed (Prisma). Sessions are currently in-memory.
+- Auth users are DB-backed (Prisma). Sessions are DB-backed (survive backend restarts).
 - Product/variant/inventory APIs are DB-backed.
 - Frontend shop loads products from `/api/products` with fallback to local visual catalog data.
 - More details: `docs/README.md`.

@@ -41,7 +41,7 @@ export function mergeProduct(apiProduct) {
 
 export async function fetchCatalog() {
   try {
-    const { data } = await api.get('/api/products', { params: { activeOnly: true, limit: 100 } });
+    const { data } = await api.get('/api/products', { params: { activeOnly: true, limit: 1000 } });
     const list = Array.isArray(data?.products) ? data.products : [];
     if (list.length === 0) return STATIC_PRODUCTS;
     return list.map(mergeProduct);

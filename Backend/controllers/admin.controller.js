@@ -4,6 +4,8 @@ import {
   getPayments,
   getAnalytics,
 } from "../services/admin.service.js";
+import { getSystemStatus, updateSetting } from "../services/settings.service.js";
+import { settingUpdateSchema } from "../validation/writeSchemas.js";
 
 function paging(req) {
   return {
@@ -34,4 +36,15 @@ export async function getPaymentsController(req, res) {
 export async function getAnalyticsController(req, res) {
   const data = await getAnalytics();
   res.json({ success: true, data });
+}
+
+export async function getSettingsController(req, res) {
+  const data = await getSystemStatus();
+  res.json({ success: true, data });
+}
+
+export async function updateSettingController(req, res) {
+  const { value } = settingUpdateSchema.parse(req.body ?? {});
+  const setting = await updateSetting(req.params.key, value);
+  res.json({ success: true, data: setting });
 }

@@ -57,6 +57,7 @@ export async function adjustInventory(variantId, data) {
         quantityChange: data.quantityChange,
         stockBefore,
         stockAfter,
+        reference: data.reference || null,
         note: data.note,
       },
     });

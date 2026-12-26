@@ -23,8 +23,8 @@ function fail(res, status, message) {
 }
 
 // start a new server-side session for this user and put its token in a cookie
-function issueSession(res, user) {
-  const { token, expiresAt } = createSession(user.id);
+async function issueSession(res, user) {
+  const { token, expiresAt } = await createSession(user.id);
   res.cookie(SESSION_COOKIE, token, sessionCookieOptions(expiresAt - Date.now()));
 }
 
@@ -37,7 +37,7 @@ router.post('/register', async (req, res) => {
   if (!user) {
     return fail(res, 409, 'An account with this email already exists.');
   }
-  issueSession(res, user);
+  await issueSession(res, user);
   return res.status(201).json({ success: true, user: toPublicUser(user) });
 });
 
@@ -51,12 +51,12 @@ router.post('/login', async (req, res) => {
   if (!passwordOk) {
     return fail(res, 401, 'Invalid email or password.');
   }
-  issueSession(res, user);
+  await issueSession(res, user);
   return res.json({ success: true, user: toPublicUser(user) });
 });
 
-router.post('/logout', (req, res) => {
-  destroySession(req.cookies?.[SESSION_COOKIE]);
+router.post('/logout', async (req, res) => {
+  await destroySession(req.cookies?.[SESSION_COOKIE]);
   res.clearCookie(SESSION_COOKIE, sessionCookieOptions());
   return res.json({ success: true });
 });

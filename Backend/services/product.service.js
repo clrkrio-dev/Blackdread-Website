@@ -132,15 +132,13 @@ export async function getProducts({
   };
 }
 
-export async function getProductById(id) {
-  const product = await prisma.product.findUnique({
-    where: { id },
-    include: {
-      images: {
-        orderBy: { position: "asc" },
-      },
-      variants: true,
-    },
+// Accepts either the UUID id or the unique slug (catalog identity).
+async function findProductOrThrow(idOrSlug, includeDetails = false) {
+  const product = await prisma.product.findFirst({
+    where: { OR: [{ id: idOrSlug }, { slug: idOrSlug }] },
+    ...(includeDetails
+      ? { include: { images: { orderBy: { position: "asc" } }, variants: true } }
+      : {}),
   });
 
   if (!product) {
@@ -148,18 +146,22 @@ export async function getProductById(id) {
     error.statusCode = 404;
     throw error;
   }
-
   return product;
 }
 
-export async function updateProduct(id, data) {
+export async function getProductById(idOrSlug) {
+  return findProductOrThrow(idOrSlug, true);
+}
+
+export async function updateProduct(idOrSlug, data) {
+  const existing = await findProductOrThrow(idOrSlug);
   const allowed = ["name", "slug", "description", "category", "isActive", "isFeatured"];
   const scalar = Object.fromEntries(
     allowed.filter((key) => data[key] !== undefined).map((key) => [key, data[key]])
   );
 
   return prisma.product.update({
-    where: { id },
+    where: { id: existing.id },
 
     data: {
       ...scalar,
@@ -176,9 +178,10 @@ export async function updateProduct(id, data) {
   });
 }
 
-export async function archiveProduct(id) {
+export async function archiveProduct(idOrSlug) {
+  const existing = await findProductOrThrow(idOrSlug);
   return prisma.product.update({
-    where: { id },
+    where: { id: existing.id },
 
     data: {
       isActive: false,

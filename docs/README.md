@@ -15,7 +15,7 @@
 ### Backend (Express)
 - Auth endpoints implemented: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`.
 - Per-user session uses an `httpOnly` `bd_session` cookie (server-side session store, bcrypt passwords, zod validation, rate-limited auth routes).
-- Users are stored in PostgreSQL via Prisma (`stores/users.js` is DB-backed). Sessions remain **in-memory** (`stores/sessions.js`) for now (sessions reset on server restart).
+- Users are stored in PostgreSQL via Prisma (`stores/users.js` is DB-backed). Sessions are DB-backed too (`stores/sessions.js`, hashed tokens in the `Session` table) and survive restarts.
 - RBAC added: roles `CUSTOMER`/`ADMIN`/`OWNER`, `requireRole(...)` middleware, and role-protected dashboard API endpoints (`/api/dashboard`, `/api/dashboard/customer|admin|owner`).
 
 ### Database / Prisma
@@ -26,7 +26,7 @@
 - Catalog seed added (`npm run db:seed`) to align DB products/variants with the frontend catalog slugs.
 
 ### Pending / next
-- Move session persistence from in-memory to the database (auth users are already DB-backed).
+- Sessions are DB-backed.
 - Wire real cart/order/checkout flows end-to-end (cart/orders models exist in schema).
 - Add migrations/history (`prisma migrate`) when ready for a stable schema workflow.
 
@@ -63,7 +63,7 @@ Source: `Backend/prisma/schema.prisma` (PostgreSQL, Prisma Client JS, generated 
 - IDs use UUIDs (`@default(uuid())`).
 - `OrderItem` stores product/variant snapshots so order history remains stable if catalog data changes.
 - Deletions that would break history are restricted (e.g. variant/order/payment references); cart/address children cascade from their owner.
-- Current runtime auth is still in-memory; DB models/tables exist but auth is not yet wired to the database. Product/variant/inventory routes query the DB.
+- Auth users and sessions are DB-backed. Product/variant/inventory/order routes query the DB.
 
 ## Backend API management
 
@@ -82,7 +82,7 @@ npm run db:test  # test Prisma/Postgres connection
 Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`, `JWT_SECRET`). The server connects to the database during startup (`prisma.$connect()`).
 
 ### Auth / security
-- Session auth: `httpOnly` `bd_session` cookie (server-side in-memory session; 7-day TTL). Use `credentials: true` / `withCredentials` from the frontend.
+- Session auth: `httpOnly` `bd_session` cookie (server-side DB session; 7-day TTL). Use `credentials: true` / `withCredentials` from the frontend.
 - `GET /api/auth/me` requires a valid session (`401` when not signed in).
 - Admin-protected routes (catalog/inventory operations) require a signed-in `ADMIN` user (`requireAdmin` resolves session; returns `401` unauthenticated / `403` non-admin).
 - Auth endpoints are rate-limited (`/api/auth`, 100 req / 15 min).
@@ -113,6 +113,13 @@ Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`
 | GET | `/api/admin/customers` | Admin | Customer accounts (query: `page`, `limit`, `search`, `role`). |
 | GET | `/api/admin/orders` | Admin | Orders list with customer/items (query: `page`, `limit`, `status`). |
 | GET | `/api/admin/payments` | Admin | Payments list with order reference (query: `page`, `limit`, `status`). |
+| GET/PUT | `/api/admin/settings`, `/api/admin/settings/:key` | Admin | Store settings list + update one whitelisted key. |
+| GET | `/api/owner/analytics|orders|payments|customers` | Owner | Same data shapes as admin endpoints, OWNER only. |
+| GET/PUT | `/api/owner/settings`, `/api/owner/settings/:key` | Owner | System status + settings update (OWNER). |
+| POST | `/api/orders` | Session | Create order from variant items + address snapshot (zod-validated; decrements stock, writes SALE movements). |
+| GET | `/api/orders/mine` | Session | Signed-in customer's own orders with items/payments. |
+| POST | `/api/orders/:id/payment` | Session | Create a payment record for own order (provider + optional idempotency key). |
+| GET | `/api/settings/store` | Public | Checkout shipping threshold/fee + currency from store settings. |
 
 ### Response / error shape
 - Success: `{ "success": true, ... }` (data/list payload varies by endpoint).
@@ -122,5 +129,5 @@ Notes: requires `Backend/.env` (`DATABASE_URL`, `PORT`, `NODE_ENV`, `CLIENT_URL`
 ### Current status / caveat
 - API server boots and auth/health/guard routes work.
 - Prisma schema is synced to PostgreSQL (`db push`); DB-backed product/variant/inventory routes query the real DB.
-- Auth users are DB-backed (Prisma); sessions remain in-memory.
+- Auth users are DB-backed (Prisma); sessions are DB-backed.
 - Frontend shop loads catalog from `/api/products` (with fallback to local static catalog for visual fields/resilience). Use `prisma migrate dev` when you want versioned migrations.

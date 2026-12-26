@@ -1,9 +1,9 @@
 import prisma from "../config/database.js";
 
-export async function createVariant(productId, data) {
+export async function createVariant(productIdOrSlug, data) {
   return prisma.$transaction(async (tx) => {
-    const product = await tx.product.findUnique({
-      where: { id: productId },
+    const product = await tx.product.findFirst({
+      where: { OR: [{ id: productIdOrSlug }, { slug: productIdOrSlug }] },
     });
 
     if (!product) {
@@ -14,7 +14,7 @@ export async function createVariant(productId, data) {
 
     return tx.productVariant.create({
       data: {
-        productId,
+        productId: product.id,
         ...data,
 
         inventoryMovements:
