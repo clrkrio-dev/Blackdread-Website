@@ -137,3 +137,31 @@ npx prisma generate
 - Product/variant/inventory APIs are DB-backed.
 - Frontend shop loads products from `/api/products` with fallback to local visual catalog data.
 - More details: `docs/README.md`.
+
+## Development progress (2026-12-26)
+
+This section tracks the completed work on the BLACKDREAD system.
+
+### Backend
+- **Write validation**: all admin/owner write APIs are zod-validated (`Backend/validation/writeSchemas.js`); invalid input returns 400.
+- **Product lookup by slug**: product/variant endpoints accept UUID or slug.
+- **DB-backed auth + sessions**: users are Prisma-backed; sessions use SHA-256 token hashes in the `Session` table (httpOnly cookie), so they survive backend restarts.
+- **Orders & checkout**: `POST /api/orders` (stock check/decrement + SALE movements), `GET /api/orders/mine`, `POST /api/orders/:id/payment`; COD, GCash, Maya, Online banking, PayMongo and bank transfer.
+- **Owner mirrors**: owner gets mirrored OWNER-only `/api/owner/*` endpoints.
+- **Store settings**: stored in `StoreSetting`, editable via `GET/PATCH /api/admin/settings` and `PUT /api/{admin|owner}/settings/:key`; public `GET /api/settings/store`.
+- **Catalog limit** raised to 1000; admin products page paginated (10/page) with preview toggle.
+- **Payment providers**: enum + zod schema extended with GCash, Maya, Online banking.
+
+### Frontend (customer side)
+- **Cart wiring for DB-backed products**: cart lines carry product snapshots; add-to-bag works from catalog cards and product details; checkout maps cart lines to real DB variant IDs (size/color matching with normalization).
+- **Customer nav tabs**: Home | Shop | Categories | Wishlist | Cart | My Account (CUSTOMER_MENU).
+- **Customer Home**: announcement bar, hero banner with styled "Shop now" CTA, featured categories, new arrivals, best sellers, featured collection, promotional banner, customer reviews, newsletter.
+- **Customer Categories**: Men / Women / Unisex groups with image cards, title overlay, subcategory navigation, and featured products per category; links open the filtered shop.
+- **Wishlist**: persisted in localStorage; toggle from product cards and product details; wishlist tab shows count, product grid, Remove, Move to cart, stock status, and an empty state.
+- **Cart tab** (`/dashboard/customer/cart`): quantity controls, size/color change per line, remove, coupon code (BLACKDREAD = 10% off), subtotal, shipping (free over threshold from store settings), total, and continue-shopping link.
+- **Product details**: new `/product/:slug` page with image, price, color, stock, size picker, size guide, reviews placeholder, add-to-bag and wishlist toggle.
+- **Header ACCOUNT link** routes to the role profile; role description block removed from profile cards.
+
+### Verification
+- Frontend `npm run build` and `npm run lint` pass.
+- E2E checks passed: validation 400s, slug lookup, session restart persistence, order create/payment, owner endpoints, editable settings, pagination, checkout flow; admin menu tabs and API RBAC matrix re-verified.

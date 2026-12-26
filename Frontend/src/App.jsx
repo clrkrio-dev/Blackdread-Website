@@ -15,6 +15,7 @@ import CustomerProfile from './pages/customer/CustomerProfile';
 import CustomerShop from './pages/customer/CustomerShop';
 import CustomerCategories from './pages/customer/CustomerCategories';
 import CustomerWishlist from './pages/customer/CustomerWishlist';
+import CustomerCart from './pages/customer/CustomerCart';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -66,6 +67,7 @@ export default function App() {
             <Route path="/dashboard/customer/shop" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerShop /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/categories" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerCategories /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/wishlist" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerWishlist /></ProtectedRoute>)} />
+            <Route path="/dashboard/customer/cart" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerCart /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/orders" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerOrders /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/profile" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProfile /></ProtectedRoute>)} />
 

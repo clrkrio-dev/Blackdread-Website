@@ -6,6 +6,7 @@ import SizePicker from '../SizePicker/SizePicker';
 import { useCart } from '../../hooks/useCart';
 import { SIZES } from '../../data/products';
 import { peso } from '../../utils/format';
+import { readWishlist, toggleWishlist } from '../../utils/wishlist';
 import './ProductCard.css';
 
 const ONE_SIZE = 'One size';
@@ -17,6 +18,7 @@ export default function ProductCard({ product }) {
   const [size, setSize] = useState(product.one ? ONE_SIZE : null);
   const [needSize, setNeedSize] = useState(false);
   const [shakeKey, setShakeKey] = useState(0); // changing it replays the "pick a size" nudge
+  const [saved, setSaved] = useState(() => readWishlist().some((x) => x.id === product.id));
 
   const chooseSize = (next) => {
     setSize(next);
@@ -31,6 +33,11 @@ export default function ProductCard({ product }) {
       return;
     }
     addItem(product, size);
+  };
+
+  const onToggleWishlist = () => {
+    const res = toggleWishlist(product);
+    setSaved(res.saved);
   };
 
   return (
@@ -61,6 +68,16 @@ export default function ProductCard({ product }) {
         <Button className="add" onClick={addToBag} disabled={product.inStock === false}>
           {product.inStock === false ? 'Out of stock' : 'Add to bag'}
         </Button>
+        <button
+          type="button"
+          className="mono"
+          onClick={onToggleWishlist}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          style={{ marginTop: '.55rem', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '.72rem', textDecoration: 'underline', color: 'inherit' }}
+        >
+          {saved ? 'Saved to wishlist' : 'Save to wishlist'}
+        </button>
         <p className="mono pmsg" aria-live="polite">
           {needSize ? 'Choose a size first' : product.inStock === false ? 'Currently unavailable' : ''}
         </p>

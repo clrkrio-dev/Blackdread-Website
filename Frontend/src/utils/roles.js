@@ -54,7 +54,7 @@ export const CUSTOMER_MENU = [
   { label: 'Shop', to: '/dashboard/customer/shop' },
   { label: 'Categories', to: '/dashboard/customer/categories' },
   { label: 'Wishlist', to: '/dashboard/customer/wishlist' },
-  { label: 'Cart', action: 'openBag' },
+  { label: 'Cart', to: '/dashboard/customer/cart' },
   { label: 'My Account', to: '/dashboard/customer/profile' },
 ];
 

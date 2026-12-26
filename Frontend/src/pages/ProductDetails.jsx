@@ -8,6 +8,7 @@ import { useCart } from '../hooks/useCart';
 import { fetchCatalog } from '../services/catalog';
 import { SIZES } from '../data/products';
 import { peso } from '../utils/format';
+import { readWishlist, toggleWishlist } from '../utils/wishlist';
 
 const ONE_SIZE = 'One size';
 
@@ -18,6 +19,7 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [size, setSize] = useState(null);
   const [needSize, setNeedSize] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -27,6 +29,7 @@ export default function ProductDetailsPage() {
       const found = (list || []).find((p) => p.id === slug);
       setProduct(found || null);
       setSize(found?.one ? ONE_SIZE : null);
+      setSaved(found ? readWishlist().some((x) => x.id === found.id) : false);
       setLoading(false);
     }).catch(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
@@ -77,6 +80,15 @@ export default function ProductDetailsPage() {
             <Button className="add" onClick={addToBag} disabled={product.inStock === false}>
               {product.inStock === false ? 'Out of stock' : 'Add to bag'}
             </Button>
+            <button
+              type="button"
+              className="mono"
+              onClick={() => { const res = toggleWishlist(product); setSaved(res.saved); }}
+              aria-pressed={saved}
+              style={{ marginTop: '.75rem', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '.74rem', textDecoration: 'underline', color: 'inherit', display: 'block' }}
+            >
+              {saved ? 'Saved to wishlist' : 'Save to wishlist'}
+            </button>
             <p className="mono pmsg" aria-live="polite">{needSize ? 'Choose a size first' : ''}</p>
 
             <div className="admin-panel" style={{ marginTop: '1.5rem' }}>
