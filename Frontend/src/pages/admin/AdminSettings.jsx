@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, AdminGrid, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, AdminGrid, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchAnalytics } from '../../services/admin';
 import { api } from '../../utils/api';
@@ -7,11 +8,19 @@ import { api } from '../../utils/api';
 // Settings currently show live system status (API health + database counts
 // by role/table). Editable store settings will live here as they are added.
 export default function AdminSettings() {
+  const [expanded, setExpanded] = useState(false);
   const { data: a, loading, error } = useAdminFetch(() => fetchAnalytics(), []);
   const { data: health, loading: healthLoading } = useAdminFetch(async () => {
     const { data } = await api.get('/api/health');
     return data;
   }, []);
+  const countRows = a ? [
+    { label: 'Products', value: a.products?.total ?? 0 },
+    { label: 'Variants', value: a.variants?.total ?? 0 },
+    { label: 'Orders', value: a.orders?.total ?? 0 },
+    { label: 'Payments', value: a.payments?.total ?? 0 },
+    { label: 'Recent stock movements shown', value: a.recentMovements?.length ?? 0 },
+  ] : [];
 
   return (
     <AdminLayout title="Settings" subtitle="System status for the store and database.">
@@ -46,15 +55,14 @@ export default function AdminSettings() {
             <table className="admin-table">
               <thead><tr><th>Table</th><th>Records</th></tr></thead>
               <tbody>
-                <tr><td>Products</td><td>{a.products?.total ?? 0}</td></tr>
-                <tr><td>Variants</td><td>{a.variants?.total ?? 0}</td></tr>
-                <tr><td>Orders</td><td>{a.orders?.total ?? 0}</td></tr>
-                <tr><td>Payments</td><td>{a.payments?.total ?? 0}</td></tr>
-                <tr><td>Recent stock movements shown</td><td>{a.recentMovements?.length ?? 0}</td></tr>
+                {(expanded ? countRows : countRows.slice(0, 3)).map((row) => (
+                  <tr key={row.label}><td>{row.label}</td><td>{row.value}</td></tr>
+                ))}
               </tbody>
             </table>
           </div>
         ) : <p className="admin-panel-text">No database counts available.</p>}
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={countRows.length} preview={3} />
       </div>
     </AdminLayout>
   );

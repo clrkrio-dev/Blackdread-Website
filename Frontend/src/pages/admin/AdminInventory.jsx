@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 const EMPTY_LIST = [];
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchProductsAdmin } from '../../services/admin';
 import { api } from '../../utils/api';
@@ -16,6 +16,7 @@ export default function AdminInventory() {
   const [error, setError] = useState('');
   const [variantForm, setVariantForm] = useState(emptyVariant);
   const [showVariantForm, setShowVariantForm] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   const { data, loading, error: loadError, reload } = useAdminFetch(() => fetchProductsAdmin(), []);
   const products = data || EMPTY_LIST;
@@ -104,11 +105,12 @@ export default function AdminInventory() {
       )}
 
       {variants.length > 0 && (
-        <div className="admin-table-wrap">
+        <>
+          <div className="admin-table-wrap">
           <table className="admin-table">
             <thead><tr><th>SKU</th><th>Product</th><th>Size</th><th>Color</th><th>Stock</th><th>Adjust (+ / âˆ’)</th></tr></thead>
             <tbody>
-              {variants.map((v) => (
+              {(expanded ? variants : variants.slice(0, 10)).map((v) => (
                 <tr key={v.id}>
                   <td>{v.sku}<span className="mono admin-cell-sub">{v.productSlug}</span></td>
                   <td>{v.productName}{!v.productActive && <span className="mono admin-cell-sub">archived</span>}</td>
@@ -126,6 +128,8 @@ export default function AdminInventory() {
             </tbody>
           </table>
         </div>
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={variants.length} preview={10} />
+        </>
       )}
     </AdminLayout>
   );

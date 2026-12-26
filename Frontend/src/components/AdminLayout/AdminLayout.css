@@ -58,6 +58,7 @@
 
 .account-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
 }
 .account-row {
   padding: 18px 24px;
@@ -65,7 +66,7 @@
 }
 .account-row:nth-child(odd) { border-right: 1px solid var(--line); }
 .account-label { color: var(--dim); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 8px; }
-.account-value { font-size: 1rem; overflow-wrap: anywhere; }
+.account-value { font-size: 1rem; overflow-wrap: anywhere; margin: 0; }
 .account-value-id { font-size: .74rem; color: var(--dim); }
 
 .account-role { padding: 24px; }
@@ -92,6 +93,8 @@
 .admin-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .admin-table tr:last-child td { border-bottom: 0; }
 .admin-table .admin-cell-sub { display: block; margin-top: 4px; color: var(--dim); font-size: .72rem; }
+.admin-table-toggle-wrap { display: flex; justify-content: flex-end; margin: -6px 0 16px; }
+.admin-panel .admin-table-toggle-wrap { margin: 12px 0 0; }
 .admin-empty-cell { color: var(--dim); }
 
 .admin-badge {
@@ -104,7 +107,9 @@
 
 .admin-note { padding: 14px; color: var(--dim); border: 1px solid var(--line); background: var(--panel); margin-bottom: 16px; }
 .admin-note-error { color: #ff8a8a; border-color: #5a2b2b; }
-.admin-panel-link { display: inline-block; margin-top: 12px; color: var(--ink); font-size: .72rem; }
+/* Panel links use the system .btn design (Button component) at admin scale */
+.admin-panel-link { margin-top: 16px; padding: 12px 20px; font-size: .76rem; }
+.admin-panel-link-inline { margin-top: 0; padding: 8px 14px; font-size: .68rem; }
 
 /* Toolbar + forms */
 .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
@@ -130,6 +135,33 @@
 .admin-form {
   border: 1px solid var(--line); background: var(--panel); padding: 20px; margin-bottom: 16px;
 }
+
+/* Floating form card (product create/edit): centered overlay with backdrop */
+.admin-form-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(0,0,0,.55); border: 0; padding: 0; margin: 0; cursor: pointer;
+}
+.admin-form-float {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 95;
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+.admin-form-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  margin-bottom: 16px;
+}
+.admin-form-head .admin-panel-title { margin-bottom: 0; }
+.admin-form-close {
+  color: var(--dim); font-size: .7rem; letter-spacing: .1em;
+  padding: 6px 0; background: none; border: 0; cursor: pointer; flex: 0 0 auto;
+}
+.admin-form-close:hover { color: var(--ink); }
 .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .admin-field { display: flex; flex-direction: column; gap: 8px; }
 .admin-field span { color: var(--dim); font-size: .72rem; }

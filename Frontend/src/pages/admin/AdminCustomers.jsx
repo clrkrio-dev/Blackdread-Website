@@ -1,7 +1,7 @@
 import { useState } from 'react';
 const EMPTY_LIST = [];
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchCustomers } from '../../services/admin';
 import { formatDate } from '../../utils/format';
@@ -9,6 +9,7 @@ import { formatDate } from '../../utils/format';
 export default function AdminCustomers() {
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const { data, loading, error } = useAdminFetch(() => fetchCustomers(search), [search]);
   const customers = data || EMPTY_LIST;
 
@@ -21,11 +22,12 @@ export default function AdminCustomers() {
       </form>
       <AdminFeedback loading={loading} error={error} empty={!loading && !error && customers.length === 0} emptyText="No customers found." />
       {customers.length > 0 && (
-        <div className="admin-table-wrap">
+        <>
+          <div className="admin-table-wrap">
           <table className="admin-table">
             <thead><tr><th>Customer</th><th>Email</th><th>Role</th><th>Orders</th><th>Saved addresses</th><th>Joined</th></tr></thead>
             <tbody>
-              {customers.map((c) => (
+              {(expanded ? customers : customers.slice(0, 10)).map((c) => (
                 <tr key={c.id}>
                   <td>{c.name}</td>
                   <td>{c.email}</td>
@@ -38,6 +40,8 @@ export default function AdminCustomers() {
             </tbody>
           </table>
         </div>
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={customers.length} preview={10} />
+        </>
       )}
     </AdminLayout>
   );

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 const EMPTY_LIST = [];
 import { useSearchParams } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchProductsAdmin } from '../../services/admin';
 import { api } from '../../utils/api';
@@ -30,6 +30,7 @@ export default function AdminProducts() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [confirmArchiveId, setConfirmArchiveId] = useState(null);
+  const [expanded, setExpanded] = useState(false);
 
   const { data, loading, error: loadError, reload } = useAdminFetch(
     () => fetchProductsAdmin({ search }),
@@ -44,6 +45,7 @@ export default function AdminProducts() {
   const visible = effectiveCategory === 'All'
     ? products
     : products.filter((p) => p.category === effectiveCategory);
+  const visibleRows = expanded ? visible : visible.slice(0, 5);
 
   const set = (key) => (e) => setForm((f) => ({
     ...f,
@@ -132,6 +134,16 @@ export default function AdminProducts() {
     }
   };
 
+  // Escape closes the floating form card
+  useEffect(() => {
+    if (!formOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setFormOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [formOpen]);
+
   return (
     <AdminLayout title="Products" subtitle="Manage products in the catalog â€” create, edit, and archive.">
       <form className="admin-toolbar" onSubmit={(e) => { e.preventDefault(); setSearch(searchInput.trim()); }}>
@@ -148,8 +160,13 @@ export default function AdminProducts() {
       <AdminFeedback loading={loading} error={loadError} empty={!loading && !loadError && visible.length === 0} emptyText="No products found for this filter. Create your first product." />
 
       {formOpen && (
-        <form className="admin-form" onSubmit={onSubmit}>
-          <h2 className="admin-panel-title">{editing ? `Edit ${editing.name}` : 'New product'}</h2>
+        <>
+          <button type="button" className="admin-form-backdrop" aria-label="Close form" onClick={() => setFormOpen(false)} />
+          <form className="admin-form admin-form-float" onSubmit={onSubmit} role="dialog" aria-modal="true" aria-label={editing ? `Edit ${editing.name}` : 'New product'}>
+            <div className="admin-form-head">
+              <h2 className="admin-panel-title">{editing ? `Edit ${editing.name}` : 'New product'}</h2>
+              <button type="button" className="mono admin-form-close" onClick={() => setFormOpen(false)}>Close</button>
+            </div>
           <div className="admin-form-grid">
             <label className="admin-field"><span className="mono">Name *</span><input className="admin-input" required value={form.name} onChange={set('name')} /></label>
             <label className="admin-field"><span className="mono">Slug</span><input className="admin-input" value={form.slug} onChange={set('slug')} placeholder="auto from name" /></label>
@@ -174,15 +191,17 @@ export default function AdminProducts() {
             <button type="submit" className="admin-btn admin-btn-sm" disabled={saving}>{saving ? 'Savingâ€¦' : editing ? 'Save changes' : 'Create product'}</button>
             <button type="button" className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => setFormOpen(false)}>Cancel</button>
           </div>
-        </form>
+          </form>
+        </>
       )}
 
       {!loading && visible.length > 0 && (
-        <div className="admin-table-wrap">
+        <>
+          <div className="admin-table-wrap">
           <table className="admin-table">
             <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Variants</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
-              {visible.map((p) => {
+              {visibleRows.map((p) => {
                 const stock = (p.variants || []).reduce((sum, v) => sum + (v.stock || 0), 0);
                 return (
                   <tr key={p.id}>
@@ -214,6 +233,8 @@ export default function AdminProducts() {
             </tbody>
           </table>
         </div>
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={visible.length} />
+        </>
       )}
     </AdminLayout>
   );

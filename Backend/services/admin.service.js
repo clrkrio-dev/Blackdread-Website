@@ -117,7 +117,7 @@ export async function getAnalytics() {
     }),
     prisma.inventoryMovement.findMany({
       orderBy: { createdAt: "desc" },
-      take: 10,
+      take: 20,
       include: {
         variant: {
           select: {
@@ -131,7 +131,7 @@ export async function getAnalytics() {
     }),
     prisma.product.findMany({
       orderBy: { createdAt: "desc" },
-      take: 5,
+      take: 20,
       include: {
         _count: { select: { variants: true } },
         variants: { select: { stock: true } },
@@ -140,7 +140,7 @@ export async function getAnalytics() {
     prisma.productVariant.findMany({
       where: { stock: { lt: 5 } },
       orderBy: { stock: "asc" },
-      take: 10,
+      take: 20,
       include: { product: { select: { name: true, slug: true } } },
     }),
     prisma.product.findMany({

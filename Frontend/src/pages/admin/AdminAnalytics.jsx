@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, AdminGrid, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, AdminGrid, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchAnalytics } from '../../services/admin';
 import { peso, formatDate, stockTone } from '../../utils/format';
@@ -21,6 +22,9 @@ function BarRows({ rows, labelKey, valueKey, formatValue }) {
 }
 
 export default function AdminAnalytics() {
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [showAllLowStock, setShowAllLowStock] = useState(false);
+  const [showAllMovements, setShowAllMovements] = useState(false);
   const { data: a, loading, error } = useAdminFetch(() => fetchAnalytics(), []);
   const value = (n) => (n === null || n === undefined ? 'â€”' : n);
 
@@ -83,7 +87,7 @@ export default function AdminAnalytics() {
               <table className="admin-table">
                 <thead><tr><th>Category</th><th>Products</th><th>Active</th><th>Stock</th><th>Avg price</th><th>Value</th></tr></thead>
                 <tbody>
-                  {a.categories.map((c) => (
+                  {(showAllCategories ? a.categories : a.categories.slice(0, 3)).map((c) => (
                     <tr key={c.category}>
                       <td>{c.category}</td><td>{c.products}</td><td>{c.active}</td><td>{c.stock}</td>
                       <td>{peso(Math.round(c.avgPrice))}</td><td>{peso(c.inventoryValue)}</td>
@@ -93,13 +97,14 @@ export default function AdminAnalytics() {
               </table>
             </div>
           ) : <p className="admin-panel-text">No categories yet.</p>}
+          <TableToggle expanded={showAllCategories} onToggle={() => setShowAllCategories((v) => !v)} total={a?.categories?.length || 0} preview={3} />
         </div>
 
         <div className="admin-panel">
           <h2 className="admin-panel-title">Low stock variants</h2>
           {a?.lowStockVariants?.length ? (
             <ul className="admin-list">
-              {a.lowStockVariants.map((v) => (
+              {(showAllLowStock ? a.lowStockVariants : a.lowStockVariants.slice(0, 5)).map((v) => (
                 <li key={v.id}>
                   <span className="admin-list-main">{v.sku}<span className="mono admin-list-sub">{v.product?.name} Â· {v.size} Â· {v.color}</span></span>
                   <StatusBadge tone={stockTone(v.stock)}>{v.stock} left</StatusBadge>
@@ -107,6 +112,7 @@ export default function AdminAnalytics() {
               ))}
             </ul>
           ) : <p className="admin-panel-text">Nothing below 5 units.</p>}
+          <TableToggle expanded={showAllLowStock} onToggle={() => setShowAllLowStock((v) => !v)} total={a?.lowStockVariants?.length || 0} />
         </div>
       </AdminGrid>
 
@@ -117,7 +123,7 @@ export default function AdminAnalytics() {
             <table className="admin-table">
               <thead><tr><th>Variant</th><th>Type</th><th>Change</th><th>Stock</th><th>Note</th><th>Date</th></tr></thead>
               <tbody>
-                {a.recentMovements.map((m) => (
+                {(showAllMovements ? a.recentMovements : a.recentMovements.slice(0, 5)).map((m) => (
                   <tr key={m.id}>
                     <td>{m.variant?.sku}<span className="mono admin-cell-sub">{m.variant?.product?.name}</span></td>
                     <td>{m.type}</td>
@@ -131,6 +137,7 @@ export default function AdminAnalytics() {
             </table>
           </div>
         ) : <p className="admin-panel-text">No stock movements recorded yet.</p>}
+          <TableToggle expanded={showAllMovements} onToggle={() => setShowAllMovements((v) => !v)} total={a?.recentMovements?.length || 0} />
       </div>
     </AdminLayout>
   );

@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom';
 const EMPTY_LIST = [];
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, PanelLink, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchProductsAdmin } from '../../services/admin';
 import { peso } from '../../utils/format';
@@ -10,6 +9,7 @@ import { peso } from '../../utils/format';
 // Categories are the product `category` field (no separate Category model),
 // so this overview is derived from the catalog.
 export default function AdminCategories() {
+  const [expanded, setExpanded] = useState(false);
   const { data, loading, error } = useAdminFetch(() => fetchProductsAdmin(), []);
   const products = data || EMPTY_LIST;
 
@@ -37,24 +37,25 @@ export default function AdminCategories() {
           <table className="admin-table">
             <thead><tr><th>Category</th><th>Products</th><th>Active</th><th>Stock units</th><th>Avg price</th><th></th></tr></thead>
             <tbody>
-              {rows.map((r) => (
+              {(expanded ? rows : rows.slice(0, 3)).map((r) => (
                 <tr key={r.category}>
                   <td>{r.category}</td>
                   <td>{r.products}</td>
                   <td>{r.active}</td>
                   <td>{r.stock}</td>
                   <td>{peso(Math.round(r.avgPrice))}</td>
-                  <td><Link className="mono admin-panel-link" style={{ marginTop: 0 }} to={`/admin/products?cat=${encodeURIComponent(r.category)}`}>View →</Link></td>
+                  <td><PanelLink inline variant="ghost" to={`/admin/products?cat=${encodeURIComponent(r.category)}`}>View →</PanelLink></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+      <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={rows.length} preview={3} />
       <div className="admin-panel">
         <h2 className="admin-panel-title">How categories work</h2>
         <p className="admin-panel-text">A category is set on each product. Create or edit products to add or rename categories.</p>
-        <Link className="mono admin-panel-link" to="/admin/products">Go to Products →</Link>
+        <PanelLink to="/admin/products">Go to Products →</PanelLink>
       </div>
     </AdminLayout>
   );

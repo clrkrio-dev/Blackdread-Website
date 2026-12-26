@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 const EMPTY_LIST = [];
 import AdminLayout from '../../components/AdminLayout/AdminLayout';
-import { AdminFeedback, StatusBadge } from '../../components/AdminLayout/AdminData';
+import { AdminFeedback, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
 import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchPayments } from '../../services/admin';
 import { peso, formatDate } from '../../utils/format';
 
 export default function AdminPayments() {
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const { data, loading, error } = useAdminFetch(() => fetchPayments(), []);
   const payments = data || EMPTY_LIST;
 
@@ -26,11 +27,12 @@ export default function AdminPayments() {
       </div>
       <AdminFeedback loading={loading} error={error} empty={!loading && !error && visible.length === 0} emptyText="No payments recorded yet." />
       {visible.length > 0 && (
-        <div className="admin-table-wrap">
+        <>
+          <div className="admin-table-wrap">
           <table className="admin-table">
             <thead><tr><th>Provider</th><th>Status</th><th>Amount</th><th>Order</th><th>Reference</th><th>Paid / Created</th></tr></thead>
             <tbody>
-              {visible.map((p) => (
+              {(expanded ? visible : visible.slice(0, 10)).map((p) => (
                 <tr key={p.id}>
                   <td>{p.provider}</td>
                   <td><StatusBadge tone={p.status === 'SUCCEEDED' ? 'good' : p.status === 'FAILED' ? 'danger' : undefined}>{p.status}</StatusBadge></td>
@@ -43,6 +45,8 @@ export default function AdminPayments() {
             </tbody>
           </table>
         </div>
+        <TableToggle expanded={expanded} onToggle={() => setExpanded((v) => !v)} total={visible.length} preview={10} />
+        </>
       )}
     </AdminLayout>
   );
