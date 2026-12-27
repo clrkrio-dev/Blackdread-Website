@@ -2,5 +2,9 @@
 .env
 .env.*
 
+# Dependencies — never commit (contains vendor example credentials that
+# trip secret scanners, e.g. Prisma's sample MongoDB URI)
+node_modules/
+
 # Misc
 .DS_Store
