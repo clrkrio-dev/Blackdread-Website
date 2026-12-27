@@ -1,14 +1,14 @@
 ﻿import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import PageShell from '../components/PageShell/PageShell';
-import ProductVisual from '../components/ProductVisual/ProductVisual';
-import Button from '../components/Button/Button';
-import SizePicker from '../components/SizePicker/SizePicker';
-import { useCart } from '../hooks/useCart';
-import { fetchCatalog } from '../services/catalog';
-import { SIZES } from '../data/products';
-import { peso } from '../utils/format';
-import { readWishlist, toggleWishlist } from '../utils/wishlist';
+import PageShell from '../../components/PageShell/PageShell';
+import ProductVisual from '../../components/ProductVisual/ProductVisual';
+import Button from '../../components/Button/Button';
+import SizePicker from '../../components/SizePicker/SizePicker';
+import { useCart } from '../../hooks/useCart';
+import { fetchCatalog } from '../../services/catalog';
+import { SIZES } from '../../data/products';
+import { peso } from '../../utils/format';
+import { readWishlist, toggleWishlist } from '../../utils/wishlist';
 
 const ONE_SIZE = 'One size';
 

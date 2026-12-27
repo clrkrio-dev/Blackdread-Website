@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
-import LandingHeader from '../components/LandingHeader/LandingHeader';
-import LandingHero from '../components/LandingHero/LandingHero';
-import LandingHighlights from '../components/LandingHighlights/LandingHighlights';
-import Marquee from '../components/Marquee/Marquee';
-import LandingCategories from '../components/LandingCategories/LandingCategories';
-import LandingManifesto from '../components/LandingManifesto/LandingManifesto';
-import Footer from '../components/Footer/Footer';
-import { useCart } from '../hooks/useCart';
-import { useInert } from '../hooks/useInert';
+import LandingHeader from '../../components/LandingHeader/LandingHeader';
+import LandingHero from '../../components/LandingHero/LandingHero';
+import LandingHighlights from '../../components/LandingHighlights/LandingHighlights';
+import Marquee from '../../components/Marquee/Marquee';
+import LandingCategories from '../../components/LandingCategories/LandingCategories';
+import LandingManifesto from '../../components/LandingManifesto/LandingManifesto';
+import Footer from '../../components/Footer/Footer';
+import { useCart } from '../../hooks/useCart';
+import { useInert } from '../../hooks/useInert';
 
 // The landing page (/), laid out like a fashion storefront: full-bleed hero
 // banners, a benefits strip, shop-by-category tiles, and the manifesto. It

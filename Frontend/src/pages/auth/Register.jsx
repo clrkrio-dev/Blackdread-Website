@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import PageShell from '../components/PageShell/PageShell';
-import Button from '../components/Button/Button';
-import { useAuth } from '../hooks/useAuth';
-import { apiEnabled } from '../utils/api';
+import PageShell from '../../components/PageShell/PageShell';
+import Button from '../../components/Button/Button';
+import { useAuth } from '../../hooks/useAuth';
+import { apiEnabled } from '../../utils/api';
 import './auth.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

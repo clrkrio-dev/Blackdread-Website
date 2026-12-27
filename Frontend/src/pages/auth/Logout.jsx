@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PageShell from '../components/PageShell/PageShell';
-import { useAuth } from '../hooks/useAuth';
+import PageShell from '../../components/PageShell/PageShell';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function LogoutPage() {
   const { logout } = useAuth();

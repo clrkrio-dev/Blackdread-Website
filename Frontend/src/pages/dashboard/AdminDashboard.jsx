@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import AdminLayout from '../components/AdminLayout/AdminLayout';
-import { AdminFeedback, AdminGrid, PanelLink, StatusBadge, TableToggle } from '../components/AdminLayout/AdminData';
-import { useAdminFetch } from '../hooks/useAdminFetch';
-import { fetchAnalytics } from '../services/admin';
-import { peso, formatDate, stockTone } from '../utils/format';
+import AdminLayout from '../../components/AdminLayout/AdminLayout';
+import { AdminFeedback, AdminGrid, PanelLink, StatusBadge, TableToggle } from '../../components/AdminLayout/AdminData';
+import { useAdminFetch } from '../../hooks/useAdminFetch';
+import { fetchAnalytics } from '../../services/admin';
+import { peso, formatDate, stockTone } from '../../utils/format';
 
 export default function AdminDashboard() {
   const { data: a, loading, error } = useAdminFetch(() => fetchAnalytics(), []);
