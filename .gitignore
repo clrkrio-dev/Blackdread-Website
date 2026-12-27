@@ -1,0 +1,6 @@
+# Environment / secrets — do not commit
+.env
+.env.*
+
+# Misc
+.DS_Store
