@@ -8,15 +8,6 @@ import { useAuth } from '../../hooks/useAuth';
 import { profilePathForRole } from '../../utils/roles';
 import './LandingHeader.css';
 
-// The landing page's top bar, laid out like a fashion storefront header:
-// Explore on the left (opens the site menu), the wordmark centered, and
-// Account / Bag icon actions on the right.
-//
-// Pages can replace the default site menu by passing `menuGroups`:
-//   [{ label: 'MAIN MENU', items: [{ label, to, end?, action? }] }]
-// Dashboard layouts pass their panel menu here so it lives inside the
-// Explore sidebar instead of a permanent side column. Items with
-// `action: 'logout'` render as a logout button.
 export default function LandingHeader({ menuKicker = 'Menu', menuGroups = null }) {
   const { count, openBag } = useCart();
   const { user, logout } = useAuth();
@@ -47,8 +38,6 @@ export default function LandingHeader({ menuKicker = 'Menu', menuGroups = null }
     navigate('/login', { replace: true });
   };
 
-  // Every navigation sidebar uses the same format (as on the customer
-  // dashboard): a MAIN MENU group with plain label items (no path text).
   const defaultGroups = [
     {
       label: 'MAIN MENU',

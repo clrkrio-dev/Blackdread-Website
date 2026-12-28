@@ -3,10 +3,8 @@ import { useCart } from '../../hooks/useCart';
 import { peso } from '../../utils/format';
 import './CartLine.css';
 
-// One product in one size inside the bag.
 export default function CartLine({ item }) {
   const { increment, decrement, remove } = useCart();
-  // Cart items carry a product snapshot (supports DB-backed catalog items).
   const product = item;
   const sizeLabel = product.one ? 'One size' : item.size;
   const colorName = product.cname || product.cat || 'Item';

@@ -1,13 +1,3 @@
-// The catalog. Edit this file to change what the shop sells.
-//
-//   type   tee | hood | shorts | cap   (decides which garment drawing is used)
-//   color  garment colour in the drawing
-//   ink    colour of the logo print on the drawing
-//   print  where the logo sits: chest | big | small | hood | short | cap  (see prints.js)
-//   one    true for one-size items (no size picker)
-//   flag   optional small label on the product image
-//   image  optional photo URL or import. When set, it replaces the drawing,
-//          for example:  image: '/products/dread-hoodie-black.jpg'  (file in /public/products)
 
 export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 export const CATEGORIES = ['All', 'Tees', 'Hoodies', 'Bottoms', 'Headwear'];

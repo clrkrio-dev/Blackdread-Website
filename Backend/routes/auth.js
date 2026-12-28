@@ -9,7 +9,6 @@ const router = Router();
 
 const credentials = {
   email: z.string().trim().toLowerCase().email(),
-  // bcrypt only uses the first 72 bytes of a password, so cap at 72 chars
   password: z.string().min(8, 'Password must be at least 8 characters').max(72),
 };
 const registerSchema = z.object({
@@ -22,7 +21,6 @@ function fail(res, status, message) {
   return res.status(status).json({ success: false, message });
 }
 
-// start a new server-side session for this user and put its token in a cookie
 async function issueSession(res, user) {
   const { token, expiresAt } = await createSession(user.id);
   res.cookie(SESSION_COOKIE, token, sessionCookieOptions(expiresAt - Date.now()));

@@ -14,7 +14,6 @@ import { requireAdmin } from "../middleware/requireAdmin.js";
 
 const router = Router();
 
-// All admin data endpoints are ADMIN-only (see requireAdmin).
 router.use(requireAdmin);
 
 router.get("/customers", asyncHandler(getCustomersController));

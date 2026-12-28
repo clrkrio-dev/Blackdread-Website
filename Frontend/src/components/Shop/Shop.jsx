@@ -9,8 +9,6 @@ import './Shop.css';
 export default function Shop({ embedded = false }) {
   const [params] = useSearchParams();
   const catParam = params.get('cat');
-  // category tiles on the landing page link here as /shop?cat=Hoodies; once the
-  // visitor picks a filter themselves, their pick wins over the URL value
   const [picked, setPicked] = useState(null);
   const [products, setProducts] = useState(PRODUCTS);
   const [query, setQuery] = useState('');

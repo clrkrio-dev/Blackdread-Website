@@ -1,8 +1,6 @@
 import Button from '../Button/Button';
 import './LandingManifesto.css';
 
-// The brand highlight on the landing page: the manifesto from the About
-// section, set huge over the ghost logo, with a way into the full about page.
 export default function LandingManifesto() {
   return (
     <section className="landing-manifesto">

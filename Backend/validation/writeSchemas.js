@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-// Zod schemas for admin/customer write APIs. Controllers `.parse()` the body;
-// failures throw ZodError, which errorHandler turns into a 400 with issues.
 
 const slug = z
   .string()

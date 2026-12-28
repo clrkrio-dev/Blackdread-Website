@@ -18,8 +18,6 @@ function BarRows({ rows, labelKey, valueKey, formatValue }) {
   );
 }
 
-// Shared analytics view for Admin (/admin/analytics) and Owner
-// (/dashboard/owner/analytics), fed by their own role endpoints.
 export default function AnalyticsContent({ data: a, loading, error }) {
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllLowStock, setShowAllLowStock] = useState(false);

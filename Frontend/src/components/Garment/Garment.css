@@ -4,7 +4,6 @@
 }
 .gsvg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .5)); }
 
-/* drawing parts: .gb is the cloth colour, the rest are seams, shadows and highlights */
 .gb { fill: var(--g); }
 .s-rim { fill: none; stroke: rgba(255, 255, 255, .11); stroke-width: 1.5; stroke-linejoin: round; }
 .s-dk { fill: rgba(0, 0, 0, .3); }
@@ -17,5 +16,4 @@
 .s-cord { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 3; stroke-linecap: round; }
 .s-aglet { fill: rgba(255, 255, 255, .6); }
 
-/* the logo print, painted with --pc */
 .print { position: absolute; aspect-ratio: var(--logo-ratio); background: var(--pc); opacity: .96; pointer-events: none; }

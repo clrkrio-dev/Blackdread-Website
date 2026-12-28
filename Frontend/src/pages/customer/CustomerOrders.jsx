@@ -4,7 +4,6 @@ import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchMyOrders } from '../../services/orders';
 import { CUSTOMER_MENU } from '../../utils/roles';
 
-// The signed-in customer's own orders (GET /api/orders/mine).
 export default function CustomerOrders() {
   const { data, loading, error } = useAdminFetch(() => fetchMyOrders(), []);
   const orders = data || [];

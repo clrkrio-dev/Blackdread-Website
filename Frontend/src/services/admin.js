@@ -1,7 +1,5 @@
 import { api } from '../utils/api';
 
-// Admin/owner data loaders. Admin endpoints require an ADMIN session;
-// owner endpoints require an OWNER session (same response shapes).
 
 export async function fetchProductsAdmin({ search, category, page, limit = 1000 } = {}) {
   const { data } = await api.get('/api/products', {
@@ -38,7 +36,6 @@ export async function fetchPayments() {
   return Array.isArray(data?.payments) ? data.payments : [];
 }
 
-// --- Owner endpoints (OWNER only, same shapes as admin) ---
 export async function fetchOwnerAnalytics() {
   const { data } = await api.get('/api/owner/analytics');
   return data?.data || null;
@@ -59,7 +56,6 @@ export async function fetchOwnerCustomers() {
   return Array.isArray(data?.customers) ? data.customers : [];
 }
 
-// --- Store settings (`base` is 'admin' or 'owner') ---
 export async function fetchSettings(base) {
   const { data } = await api.get(`/api/${base}/settings`);
   return data?.data || null;

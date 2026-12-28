@@ -6,8 +6,6 @@ import { useAdminFetch } from '../../hooks/useAdminFetch';
 import { fetchProductsAdmin } from '../../services/admin';
 import { peso } from '../../utils/format';
 
-// Categories are the product `category` field (no separate Category model),
-// so this overview is derived from the catalog.
 export default function AdminCategories() {
   const [expanded, setExpanded] = useState(false);
   const { data, loading, error } = useAdminFetch(() => fetchProductsAdmin(), []);

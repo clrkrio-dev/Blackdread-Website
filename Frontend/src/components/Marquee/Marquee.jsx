@@ -1,9 +1,8 @@
 import { BRAND } from '../../data/site';
 import './Marquee.css';
 
-const REPEATS = 12; // enough copies that the loop never shows a gap, even on a wide screen
+const REPEATS = 12;
 
-// The slogan band under the hero. Decorative, so hidden from screen readers.
 export default function Marquee() {
   return (
     <div className="band" aria-hidden="true">

@@ -11,7 +11,6 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-// Any signed-in user places orders for themselves.
 router.post("/", requireAuth, asyncHandler(createOrderController));
 router.get("/mine", requireAuth, asyncHandler(getMyOrdersController));
 router.post("/:id/payment", requireAuth, asyncHandler(createPaymentController));

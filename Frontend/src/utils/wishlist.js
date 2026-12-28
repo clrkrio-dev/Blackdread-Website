@@ -1,4 +1,4 @@
-﻿import { readJSON, writeJSON } from './storage';
+import { readJSON, writeJSON } from './storage';
 
 const KEY = 'blackdread-wishlist-v1';
 

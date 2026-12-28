@@ -14,8 +14,6 @@ import { requireRole } from "../middleware/requireRole.js";
 
 const router = Router();
 
-// Owner data endpoints are OWNER-only and mirror the admin data shapes
-// (same controllers/services) under the owner base.
 router.use(requireRole("OWNER"));
 
 router.get("/analytics", asyncHandler(getAnalyticsController));

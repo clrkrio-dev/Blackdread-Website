@@ -1,6 +1,3 @@
-/* Full-bleed campaign hero for the landing page: one big message per slide
-   with a Shop now button, filling the viewport below the sticky header.
-   Scrolling steps through the slides (see LandingHero.jsx). */
 .landing-hero {
   position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
   min-height: max(560px, calc(100svh - 84px));

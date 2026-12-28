@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RoleDashboard from '../../components/Dashboard/RoleDashboard';
 import ProductVisual from '../../components/ProductVisual/ProductVisual';
@@ -65,14 +65,14 @@ export default function CustomerDashboard() {
       subtitle="Shop the latest Blackdread drop."
       menu={CUSTOMER_MENU}
     >
-      {/* Announcement Bar */}
+      {}
       <div className="admin-panel" style={{ padding: '.85rem 1rem', textAlign: 'center', background: 'var(--ink)', color: 'var(--bg)' }}>
         <p className="mono" style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', margin: 0 }}>
           Free shipping over ₱3,500 · Drop 01 now live · Limited pieces, no restocks
         </p>
       </div>
 
-      {/* Hero Banner */}
+      {}
       <div className="admin-panel" style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', alignItems: 'center' }}>
         <div>
           <p className="mono admin-eyebrow">BLACKDREAD / DROP 01</p>
@@ -93,7 +93,7 @@ export default function CustomerDashboard() {
         </div>
       </div>
 
-      {/* Featured Categories */}
+      {}
       <div className="admin-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
           <h2 className="admin-panel-title">Featured categories</h2>
@@ -116,7 +116,7 @@ export default function CustomerDashboard() {
         </div>
       </div>
 
-      {/* New Arrivals */}
+      {}
       <div className="admin-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
           <h2 className="admin-panel-title">New arrivals</h2>
@@ -125,7 +125,7 @@ export default function CustomerDashboard() {
         {newArrivals.length ? <ProductGrid items={newArrivals} /> : <p className="admin-panel-text">No products yet.</p>}
       </div>
 
-      {/* Best Sellers */}
+      {}
       <div className="admin-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
           <h2 className="admin-panel-title">Best sellers</h2>
@@ -134,7 +134,7 @@ export default function CustomerDashboard() {
         {bestSellerList.length ? <ProductGrid items={bestSellerList} /> : <p className="admin-panel-text">No products yet.</p>}
       </div>
 
-      {/* Featured Collection */}
+      {}
       <div className="admin-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
           <div>
@@ -147,7 +147,7 @@ export default function CustomerDashboard() {
         {featuredCollection.length ? <ProductGrid items={featuredCollection} /> : <p className="admin-panel-text">Collection coming soon.</p>}
       </div>
 
-      {/* Promotional Banner */}
+      {}
       <div className="admin-panel" style={{ borderColor: 'var(--ink)', display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
         <div>
           <p className="mono admin-eyebrow">SPECIAL OFFER</p>
@@ -157,7 +157,7 @@ export default function CustomerDashboard() {
         <Link to="/dashboard/customer/shop" className="mono" style={{ fontSize: '.76rem', textDecoration: 'underline' }}>Shop the drop</Link>
       </div>
 
-      {/* Customer Reviews */}
+      {}
       <div className="admin-panel">
         <h2 className="admin-panel-title">Customer reviews</h2>
         <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginTop: '1rem' }}>
@@ -171,7 +171,7 @@ export default function CustomerDashboard() {
         </div>
       </div>
 
-      {/* Newsletter */}
+      {}
       <div className="admin-panel">
         <h2 className="admin-panel-title">Newsletter</h2>
         <p className="admin-panel-text">Get drop alerts, new arrivals, and exclusive offers.</p>

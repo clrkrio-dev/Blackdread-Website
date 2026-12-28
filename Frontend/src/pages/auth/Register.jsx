@@ -8,12 +8,9 @@ import './auth.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// The separate register page (/register). Creating an account also starts a
-// session (the backend sets the http-only cookie), so it lands signed in.
 export default function RegisterPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  // back to wherever the dashboard guard sent us from (defaults to /home)
   const from = location.state?.from;
   const afterAuth = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
   const { user, loading, register, logout } = useAuth();

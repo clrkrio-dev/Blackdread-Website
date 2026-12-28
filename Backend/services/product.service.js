@@ -132,7 +132,6 @@ export async function getProducts({
   };
 }
 
-// Accepts either the UUID id or the unique slug (catalog identity).
 async function findProductOrThrow(idOrSlug, includeDetails = false) {
   const product = await prisma.product.findFirst({
     where: { OR: [{ id: idOrSlug }, { slug: idOrSlug }] },

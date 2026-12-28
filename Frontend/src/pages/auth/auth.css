@@ -1,5 +1,3 @@
-/* Login / register pages, using the same tokens, panel, borders and mono
-   labels as the rest of the site. */
 .auth-layout {
   max-width: 560px;
   margin-inline: auto;

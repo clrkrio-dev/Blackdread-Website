@@ -30,7 +30,6 @@ function dashboardPayload(role) {
   };
 }
 
-// Returns the dashboard payload for the signed-in user's role.
 router.get("/", requireAuth, (req, res) => {
   res.json(dashboardPayload(req.user.role));
 });

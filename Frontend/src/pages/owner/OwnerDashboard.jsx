@@ -1,8 +1,6 @@
 import RoleDashboard from '../../components/Dashboard/RoleDashboard';
 import { OWNER_MENU } from '../../utils/roles';
 
-// Owner dashboard (OWNER only): business overview — analytics, orders,
-// payments, customers, and settings under the owner base.
 export default function OwnerDashboard() {
   return (
     <RoleDashboard

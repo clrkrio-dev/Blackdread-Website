@@ -1,4 +1,3 @@
-/* Reset, page-level rules, and the few utilities that more than one component uses. */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -28,7 +27,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* band that keeps content clear of a phone's status bar, plus a faint film grain */
 body::before {
   content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
   background: var(--bg); z-index: 60;
@@ -38,7 +36,6 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* utilities */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mono { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 .dim { color: var(--dim); }
@@ -49,7 +46,6 @@ body::after {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* logo masks: put one of these on an element and give it a background colour */
 .mask-full, .mask-let {
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center;
@@ -58,7 +54,6 @@ body::after {
 .mask-full { -webkit-mask-image: var(--logo); mask-image: var(--logo); }
 .mask-let { -webkit-mask-image: var(--logo-let); mask-image: var(--logo-let); }
 
-/* section layout and headings */
 .sec { padding-block: clamp(56px, 9vw, 120px); }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
 
@@ -68,7 +63,6 @@ body::after {
   font-size: clamp(4rem, 14vw, 10.5rem); line-height: .84; letter-spacing: -.005em; text-wrap: balance;
 }
 
-/* product name and price, shared by the shop cards and the bag */
 .pname { font-family: var(--font-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase; font-size: 1.3rem; line-height: 1.1; }
 .price { font-family: var(--font-mono); font-size: .95rem; }
 

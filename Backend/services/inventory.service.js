@@ -21,8 +21,6 @@ export async function adjustInventory(variantId, data) {
       throw error;
     }
 
-    // Compare-and-update prevents concurrent adjustments
-    // from overwriting another stock update.
     const result = await tx.productVariant.updateMany({
       where: {
         id: variantId,

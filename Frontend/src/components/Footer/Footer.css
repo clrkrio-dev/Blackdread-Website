@@ -1,10 +1,7 @@
-/* Site footer (same on every page): wordmark left, social/contact links in
-   a horizontal row right, copyright line below. */
 .foot { border-top: 1px solid var(--line); padding-block: 40px 28px; }
 .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .foot .brand-mark { height: 64px; }
 
-/* Instagram / Facebook / Contact — always a single horizontal row */
 .foot-social {
   display: flex; flex-direction: row; flex-wrap: wrap; align-items: center;
   gap: 10px clamp(18px, 3vw, 32px); list-style: none;

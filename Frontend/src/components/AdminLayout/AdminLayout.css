@@ -1,7 +1,5 @@
 .admin-shell-page { min-height: 100vh; background: var(--bg); color: var(--ink); }
 
-/* The panel menu now lives in the header's Explore sidebar
-   (LandingHeader), so dashboard content is full-width below the header. */
 
 .admin-main { min-width: 0; padding: 28px; }
 .admin-main-head {
@@ -29,7 +27,6 @@
 .admin-panel-title { font-size: 1rem; margin-bottom: 10px; }
 .admin-panel-text { color: var(--dim); line-height: 1.6; }
 
-/* Detailed user profile card (all role profile pages) */
 .account-card {
   border: 1px solid var(--line);
   background: var(--panel);
@@ -82,7 +79,6 @@
 .admin-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .admin-grid-2 .admin-panel { margin-top: 0; }
 
-/* Tables / lists */
 .admin-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); margin-bottom: 16px; }
 .admin-table { width: 100%; border-collapse: collapse; min-width: 640px; }
 .admin-table th {
@@ -110,11 +106,9 @@
 
 .admin-note { padding: 14px; color: var(--dim); border: 1px solid var(--line); background: var(--panel); margin-bottom: 16px; }
 .admin-note-error { color: #ff8a8a; border-color: #5a2b2b; }
-/* Panel links use the system .btn design (Button component) at admin scale */
 .admin-panel-link { margin-top: 16px; padding: 12px 20px; font-size: .76rem; }
 .admin-panel-link-inline { margin-top: 0; padding: 8px 14px; font-size: .68rem; }
 
-/* Toolbar + forms */
 .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
 .admin-input, .admin-select {
   padding: 10px 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
@@ -139,7 +133,6 @@
   border: 1px solid var(--line); background: var(--panel); padding: 20px; margin-bottom: 16px;
 }
 
-/* Floating form card (product create/edit): centered overlay with backdrop */
 .admin-form-backdrop {
   position: fixed; inset: 0; z-index: 90;
   background: rgba(0,0,0,.55); border: 0; padding: 0; margin: 0; cursor: pointer;
@@ -174,7 +167,6 @@
 .admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .admin-msg { margin-bottom: 16px; }
 
-/* Analytics bars */
 .admin-bar-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 90px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .admin-bar-row:last-child { border-bottom: 0; }
 .admin-bar-track { height: 8px; background: #1c1c1c; border: 1px solid var(--line); }

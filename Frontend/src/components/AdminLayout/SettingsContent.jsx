@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AdminFeedback, AdminGrid, StatusBadge, TableToggle } from './AdminData';
 
-// Shared settings view for Admin and Owner: editable store settings plus
-// live system status (API health when provided, users by role, DB counts).
-// `status` is the /api/{admin|owner}/settings payload; `onSave(key, value)`
-// persists a setting via the matching role endpoint.
 export default function SettingsContent({ status, loading, error, health = null, healthLoading = false, onSave }) {
   const [drafts, setDrafts] = useState({});
   const [expanded, setExpanded] = useState(false);
@@ -14,7 +10,6 @@ export default function SettingsContent({ status, loading, error, health = null,
 
   useEffect(() => {
     if (status?.settings) {
-      // oxlint-disable-next-line react/set-state-in-effect -- sync editable drafts from fetched settings
       setDrafts(Object.fromEntries(status.settings.map((s) => [s.key, s.value])));
     }
   }, [status]);

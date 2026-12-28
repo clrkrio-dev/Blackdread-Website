@@ -2,8 +2,6 @@ import { BRAND, FREE_SHIP, SPECS } from '../../data/site';
 import { peso } from '../../utils/format';
 import './LandingHighlights.css';
 
-// The highlight strip at the foot of the landing hero: the numbers and facts
-// that define the site, taken from the same site data the dashboard uses.
 const HIGHLIGHTS = [
   { value: `${SPECS[0].word} ${SPECS[0].unit}`, label: 'Heavyweight cotton' },
   { value: SPECS[3].word, label: 'Limited quantities' },

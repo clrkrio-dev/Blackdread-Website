@@ -1,5 +1,3 @@
-/* Manifesto highlight on the landing page, using the About section's ghost
-   logo treatment so it aligns with the dashboard. */
 .landing-manifesto { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-block: clamp(56px, 9vw, 120px); }
 .landing-ghost {
   position: absolute; right: -8%; top: 50%; width: min(70%, 900px); aspect-ratio: var(--logo-ratio);

@@ -1,6 +1,5 @@
 import prisma from "../config/database.js";
 
-// Editable store settings (key/value rows). Only whitelisted keys are writable.
 export const SETTING_DEFAULTS = {
   store_name: "BLACKDREAD",
   support_email: "support@blackdread.dev",
@@ -40,8 +39,6 @@ export async function updateSetting(key, value) {
   });
 }
 
-// Combined payload for the Settings pages (admin + owner): settings plus
-// live status counts so both roles see the same system picture.
 export async function getSystemStatus() {
   const [settings, products, variants, orders, payments, usersByRole] = await Promise.all([
     getSettings(),

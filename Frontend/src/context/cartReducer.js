@@ -2,7 +2,6 @@ import { getProduct } from '../data/products';
 
 export const MAX_QTY = 9;
 
-// A cart line is one product in one size, so the key joins both.
 export const itemKey = (id, size) => `${id}|${size}`;
 
 function snapshotFromStatic(id) {
@@ -43,7 +42,6 @@ function snapshotFromProduct(product) {
   };
 }
 
-/** Turns whatever was saved in localStorage into a clean list of cart lines. */
 export function hydrateCart(saved) {
   if (!Array.isArray(saved)) return [];
   const out = [];

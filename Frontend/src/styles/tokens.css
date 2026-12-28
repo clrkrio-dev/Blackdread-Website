@@ -1,4 +1,3 @@
-/* Design tokens: the colours, fonts and logo files the whole site is built from. */
 :root {
   color-scheme: dark;
 
@@ -15,7 +14,6 @@
   --font-body: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  /* the logo is used as a mask, so it can be painted in any colour */
   --logo: url("../assets/logo-full.png");
   --logo-let: url("../assets/logo-letters.png");
   --logo-ratio: 1.2394;

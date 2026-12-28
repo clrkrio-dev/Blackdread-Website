@@ -1,5 +1,3 @@
-// Where the logo is placed on a garment drawing.
-// l = left, t = top, w = width, all in percent of the garment box.
 
 export const PRINTS = {
   chest: { l: 32, t: 23, w: 36 },

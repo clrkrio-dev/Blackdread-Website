@@ -28,7 +28,6 @@ export default function CartDrawer() {
   const [discountCode, setDiscountCode] = useState('');
   const [discountMsg, setDiscountMsg] = useState('');
 
-  // Shipping fees come from store settings (editable by admin/owner).
   useEffect(() => {
     if (!isOpen) return undefined;
     let alive = true;
@@ -46,13 +45,11 @@ export default function CartDrawer() {
   }, [isOpen]);
 
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- prefill recipient from signed-in user
     if (user?.name) setAddress((a) => (a.recipient ? a : { ...a, recipient: user.name }));
   }, [user]);
 
   useEffect(() => {
     if (!isOpen) {
-      // oxlint-disable-next-line react/set-state-in-effect -- reset transient checkout UI on close
       setPlacedOrder('');
       setCheckoutOpen(false);
       setCheckoutError('');
@@ -68,7 +65,6 @@ export default function CartDrawer() {
     setPlacing(true);
     setCheckoutError('');
     try {
-      // Resolve cart lines (slug + size/color snapshot) to real DB variant IDs.
       const { data } = await api.get('/api/products', { params: { activeOnly: true, limit: 1000 } });
       const normSize = (s) => (s === 'One size' ? 'ONE' : s);
       const byKey = new Map();
@@ -104,11 +100,9 @@ export default function CartDrawer() {
         country: 'Philippines',
       });
 
-      // Payment record for the order; the order stands even if this fails.
       try {
         await createOrderPayment(order.id, { provider });
       } catch {
-        // payment can be completed later; order is confirmed either way
       }
 
       if (typeof clearBag === 'function') clearBag();
@@ -122,10 +116,9 @@ export default function CartDrawer() {
     }
   };
 
-  useInert(drawerRef, !isOpen); // a closed drawer can't be tabbed into
+  useInert(drawerRef, !isOpen);
   useScrollLock(isOpen);
 
-  // when the bag opens: move focus into it, close on Escape, and give focus back on close
   useEffect(() => {
     if (!isOpen) return undefined;
     const opener = document.activeElement;

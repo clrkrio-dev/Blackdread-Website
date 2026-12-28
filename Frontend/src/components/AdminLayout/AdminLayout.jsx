@@ -4,9 +4,6 @@ import { useAuth } from '../../hooks/useAuth';
 import { ADMIN_MAIN_MENU, ADMIN_SYSTEM_MENU } from '../../utils/roles';
 import './AdminLayout.css';
 
-// The admin panel menu lives in the header's Explore sidebar
-// (LandingHeader), like the landing navigation — there is no permanent
-// side column on admin pages anymore.
 export default function AdminLayout({ title, subtitle, children }) {
   const { user } = useAuth();
 

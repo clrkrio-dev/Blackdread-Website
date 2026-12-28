@@ -7,7 +7,6 @@ import './Garment.css';
 
 const ART = { tee: Tee, hood: Hoodie, shorts: Shorts, cap: Cap };
 
-/** A drawn garment in the product's colour with the logo printed on it. */
 export default function Garment({ product }) {
   const Art = ART[product.type];
   const print = PRINTS[product.print];

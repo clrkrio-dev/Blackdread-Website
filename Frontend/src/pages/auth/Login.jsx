@@ -8,13 +8,9 @@ import './auth.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// The separate login page (/login). Signing in asks the backend for a
-// session: it sets an http-only cookie (see AuthProvider), so the token
-// never reaches JavaScript storage.
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  // back to wherever the dashboard guard sent us from (defaults to /home)
   const from = location.state?.from;
   const afterAuth = from ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/home';
   const { user, loading, login, logout } = useAuth();

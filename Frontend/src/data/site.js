@@ -1,4 +1,3 @@
-// Brand and page copy that is used in more than one place.
 
 export const BRAND = {
   name: 'BLACKDREAD',
@@ -6,10 +5,8 @@ export const BRAND = {
   est: 2026,
 };
 
-// Orders at or above this subtotal (in pesos) show "Free shipping unlocked".
 export const FREE_SHIP = 3500;
 
-// Routes to the separate shop / details / about / login pages.
 export const NAV = [
   { label: 'Shop', href: '/shop' },
   { label: 'Details', href: '/details' },
@@ -17,8 +14,6 @@ export const NAV = [
   { label: 'Login', href: '/login' },
 ];
 
-// Social/contact links for the footers, shown in a horizontal row.
-// Placeholder hrefs for now — replace them with the real profiles/address.
 export const SOCIALS = [
   { label: 'Instagram', href: '#' },
   { label: 'Facebook', href: '#' },

@@ -3,10 +3,6 @@ import PageShell from '../PageShell/PageShell';
 import { useAuth } from '../../hooks/useAuth';
 import { dashboardPathForRole } from '../../utils/roles';
 
-// Guards a page behind sign-in and (optionally) specific roles.
-// - loading: show a checking message
-// - no session: redirect to /login, remembering the intended destination
-// - wrong role: redirect to the user's own dashboard
 export default function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
   const location = useLocation();

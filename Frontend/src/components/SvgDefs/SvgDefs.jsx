@@ -1,5 +1,3 @@
-// Shared SVG definitions, rendered once. The garment drawings use the two gradients,
-// and headings with the "fuzz" class use the rough-edge filter (it echoes the DREAD lettering).
 
 export default function SvgDefs() {
   return (

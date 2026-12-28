@@ -3,8 +3,6 @@ import Footer from '../Footer/Footer';
 import { useAuth } from '../../hooks/useAuth';
 import '../AdminLayout/AdminLayout.css';
 
-// Role dashboard shell: like AdminLayout, the panel menu lives in the
-// header's Explore sidebar instead of a permanent side column.
 export default function RoleDashboard({ panelLabel, title, subtitle, menu, children }) {
   const { user } = useAuth();
 

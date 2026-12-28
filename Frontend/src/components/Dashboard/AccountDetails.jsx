@@ -1,8 +1,6 @@
 import { useAuth } from '../../hooks/useAuth';
 import { formatDate } from '../../utils/format';
 
-// Detailed signed-in user card used by every role's profile page
-// (customer / admin / owner) instead of duplicating the markup per role.
 function initialsFor(user) {
   const source = (user?.name || '').trim() || (user?.email || '').split('@')[0] || 'U';
   return source

@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcrypt';
 import prisma from '../config/database.js';
 
-// DB-backed user store (Prisma). Routes use createUser/findByEmail/findById.
 const normalizeEmail = (email) => email.trim().toLowerCase();
 
 export function toPublicUser(user) {

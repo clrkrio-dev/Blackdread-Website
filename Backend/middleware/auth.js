@@ -3,8 +3,6 @@ import { findById, toPublicUser } from '../stores/users.js';
 
 export const SESSION_COOKIE = 'bd_session';
 
-// http-only so page scripts can't read the session token; lax so it rides
-// along on same-site requests from the frontend; secure only in production.
 export function sessionCookieOptions(maxAge) {
   return {
     httpOnly: true,
@@ -15,8 +13,6 @@ export function sessionCookieOptions(maxAge) {
   };
 }
 
-// Gate for routes that need a signed-in user: resolves the bd_session
-// cookie to a user, or answers 401.
 export async function requireAuth(req, res, next) {
   try {
     const token = req.cookies?.[SESSION_COOKIE];

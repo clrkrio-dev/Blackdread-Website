@@ -13,11 +13,9 @@ import { requireAdmin } from "../middleware/requireAdmin.js";
 
 const router = Router();
 
-// Public routes
 router.get("/", asyncHandler(getProductsController));
 router.get("/:id", asyncHandler(getProductByIdController));
 
-// Administrator routes
 router.post(
   "/",
   requireAdmin,

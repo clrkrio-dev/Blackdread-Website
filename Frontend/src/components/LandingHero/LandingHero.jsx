@@ -11,11 +11,6 @@ import './LandingHero.css';
 const STARTS_AT = Math.min(...PRODUCTS.map((p) => p.price));
 const HOODIE = getProduct('hood-blk');
 
-// Full-bleed campaign banners, like a fashion storefront hero slider: one big
-// message and one big Shop now button per slide. Auto-advance pauses on
-// hover/focus and never runs with reduced motion. Scrolling works like the
-// reference site's vertical slider: wheel / trackpad / touch swipes step
-// through the slides, and scrolling is released to the page at the edges.
 const SLIDES = [
   {
     kicker: 'Drop 01 / Now live',
@@ -52,8 +47,6 @@ const SLIDES = [
 
 export default function LandingHero() {
   const { user } = useAuth();
-  // the dashboard (/home) is login-only: guests get Create account instead
-  // of an Enter the site button that would bounce them to /login
   const enter = user
     ? { label: 'Enter the site', to: '/home' }
     : { label: 'Create account', to: '/register' };
@@ -72,8 +65,6 @@ export default function LandingHero() {
     setIndex(clamped);
   }, []);
 
-  // one step per gesture, with a short cooldown so a single scroll flick
-  // doesn't skip slides; returns false at the edges so the page can scroll
   const step = useCallback(
     (dir) => {
       const now = Date.now();
@@ -93,8 +84,6 @@ export default function LandingHero() {
     return () => clearInterval(id);
   }, [paused, reduceMotion, goTo]);
 
-  // wheel/touch control needs native non-passive listeners so a step can
-  // stop the page from scrolling (React's wheel listeners are passive)
   useEffect(() => {
     const el = heroRef.current;
     if (!el) return undefined;

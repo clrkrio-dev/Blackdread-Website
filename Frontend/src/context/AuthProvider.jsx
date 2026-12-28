@@ -2,9 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthContext } from './AuthContext';
 import { api, apiEnabled } from '../utils/api';
 
-// The signed-in user, backed by the http-only bd_session cookie on the
-// backend: login/register create a session server-side, /me restores it on
-// load, and logout destroys it. The token itself is never stored here.
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(apiEnabled);
@@ -44,7 +41,6 @@ export function AuthProvider({ children }) {
     try {
       await api.post('/api/auth/logout');
     } catch {
-      // already signed out server-side; clear the local state either way
     }
     setUser(null);
   }, []);

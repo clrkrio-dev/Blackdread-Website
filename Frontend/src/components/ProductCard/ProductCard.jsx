@@ -17,7 +17,7 @@ export default function ProductCard({ product }) {
 
   const [size, setSize] = useState(product.one ? ONE_SIZE : null);
   const [needSize, setNeedSize] = useState(false);
-  const [shakeKey, setShakeKey] = useState(0); // changing it replays the "pick a size" nudge
+  const [shakeKey, setShakeKey] = useState(0);
   const [saved, setSaved] = useState(() => readWishlist().some((x) => x.id === product.id));
 
   const chooseSize = (next) => {

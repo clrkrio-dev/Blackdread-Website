@@ -1,7 +1,3 @@
-// Single source of truth for role homes and dashboard menus.
-// Each role only links to pages under its own base — never into another
-// role's dashboard (customer: /dashboard/customer, admin: /admin,
-// owner: /dashboard/owner).
 
 export const ROLE_HOME = {
   CUSTOMER: '/dashboard/customer',
@@ -19,7 +15,6 @@ export function profilePathForRole(role) {
   return '/dashboard/customer/profile';
 }
 
-// Human-readable profile details per role (shown on each role's Profile page).
 export const ROLE_DETAILS = {
   CUSTOMER: {
     title: 'Customer account',

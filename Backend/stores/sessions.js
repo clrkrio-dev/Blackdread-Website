@@ -1,11 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import prisma from '../config/database.js';
 
-// DB-backed server-side sessions, one row per signed-in session. The opaque
-// token lives in an http-only cookie; only its SHA-256 hash is stored, so a
-// database leak does not leak usable session tokens. Sessions survive
-// backend restarts (unlike the previous in-memory store).
-export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 

@@ -1,6 +1,5 @@
 import { api } from '../utils/api';
 
-// Signed-in customer order calls (requireAuth on the backend).
 
 export async function fetchMyOrders() {
   const { data } = await api.get('/api/orders/mine');

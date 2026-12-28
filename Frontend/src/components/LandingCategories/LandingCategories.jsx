@@ -3,8 +3,6 @@ import ProductVisual from '../ProductVisual/ProductVisual';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
 import './LandingCategories.css';
 
-// Shop-by-category tiles: one representative piece per category, each linking
-// to the shop page opened on that category (/shop?cat=Hoodies).
 const TILES = CATEGORIES.filter((cat) => cat !== 'All').map((cat) => {
   const pieces = PRODUCTS.filter((p) => p.cat === cat);
   return { cat, count: pieces.length, product: pieces[0] };

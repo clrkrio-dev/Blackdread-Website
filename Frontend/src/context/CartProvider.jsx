@@ -11,7 +11,6 @@ export function CartProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
-  // keep the bag between visits (store snapshot so cart works for DB-backed products too)
   useEffect(() => {
     writeJSON(
       STORAGE_KEY,

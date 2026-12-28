@@ -11,7 +11,6 @@ import { SIZES } from '../../data/products';
 import '../../components/ProductCard/ProductCard.css';
 import '../../components/Shop/Shop.css';
 
-// Coupon codes for the current drop.
 const COUPONS = {
   BLACKDREAD: { percent: 10 },
 };
@@ -26,7 +25,6 @@ export default function CustomerCart() {
   const [couponMsg, setCouponMsg] = useState('');
   const [ship, setShip] = useState({ threshold: 3500, fee: 150 });
 
-  // Store shipping settings (editable by admin/owner).
   useEffect(() => {
     let alive = true;
     api.get('/api/settings/store')
@@ -42,7 +40,6 @@ export default function CustomerCart() {
     return () => { alive = false; };
   }, []);
 
-  // Distinct color options per cart line id.
   const colorsById = useMemo(() => {
     const map = {};
     for (const item of items) {
@@ -69,14 +66,12 @@ export default function CustomerCart() {
   const shippingFee = items.length === 0 || remainingToFreeShip <= 0 ? 0 : ship.fee;
   const total = subtotal - discount + shippingFee;
 
-  // Change a line's size: remove it and re-add with the new size.
   const changeSize = (item, nextSize) => {
     if (nextSize === item.size || nextSize === 'One size') return;
     remove(item.key);
     addItem({ ...item, one: nextSize === 'One size' }, nextSize);
   };
 
-  // Change a line's color: remove it and re-add with the new color label.
   const changeColor = (item, nextColor) => {
     if (!nextColor || nextColor === (item.cname || 'Standard')) return;
     remove(item.key);

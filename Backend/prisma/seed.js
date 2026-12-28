@@ -1,4 +1,4 @@
-﻿import "dotenv/config";
+import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client.ts";
 
@@ -41,7 +41,6 @@ async function main() {
         },
       },
     });
-    // ensure variants exist for existing product
     for (const size of sizes) {
       const sku = `${p.id}-${size}`.toUpperCase();
       await prisma.productVariant.upsert({

@@ -46,8 +46,6 @@ export default function AdminProducts() {
   const visible = effectiveCategory === 'All'
     ? products
     : products.filter((p) => p.category === effectiveCategory);
-  // Pagination over the full filtered catalog (fetched up to the API cap),
-  // with the preview toggle applied within the current page.
   const PAGE_SIZE = 10;
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const effectivePage = Math.min(page, totalPages);
@@ -141,7 +139,6 @@ export default function AdminProducts() {
     }
   };
 
-  // Escape closes the floating form card
   useEffect(() => {
     if (!formOpen) return undefined;
     const onKeyDown = (e) => {

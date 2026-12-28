@@ -22,7 +22,6 @@ function makeOrderNumber() {
 }
 
 export async function createOrder(userId, data) {
-  // Merge duplicate variant lines before stock checks.
   const qtyByVariant = new Map();
   for (const item of data.items) {
     qtyByVariant.set(item.variantId, (qtyByVariant.get(item.variantId) || 0) + item.quantity);
@@ -95,7 +94,6 @@ export async function createOrder(userId, data) {
       include: { items: true },
     });
 
-    // Decrement stock atomically and record SALE movements.
     for (const line of lines) {
       const variant = byId.get(line.variantId);
       const result = await tx.productVariant.updateMany({

@@ -18,10 +18,8 @@ import { getSettings } from "./services/settings.service.js";
 
 const app = express();
 
-// Security middleware
 app.use(helmet());
 
-// Allow frontend requests (with cookies for the per-user session)
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
@@ -32,7 +30,6 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
-// Public store settings for checkout (shipping threshold/fee, currency)
 app.get("/api/settings/store", async (req, res, next) => {
   try {
     const all = await getSettings();
@@ -50,7 +47,6 @@ app.get("/api/settings/store", async (req, res, next) => {
   }
 });
 
-// Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -59,31 +55,24 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Auth (stricter rate limit on sign-in endpoints)
 app.use(
   "/api/auth",
   rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: true, legacyHeaders: false }),
   authRouter
 );
 
-// Role-based dashboards (RBAC)
 app.use("/api/dashboard", dashboardRouter);
 
-// Admin data (customers / orders / payments / analytics) — ADMIN only
 app.use("/api/admin", adminRoutes);
 
-// Owner data (same shapes as admin data) — OWNER only
 app.use("/api/owner", ownerRoutes);
 
-// Customer orders (signed-in users order for themselves)
 app.use("/api/orders", orderRoutes);
 
-// API routes
 app.use("/api/products", productRoutes);
 app.use("/api", variantRoutes);
 app.use("/api/inventory", inventoryRoutes);
 
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -91,7 +80,6 @@ app.use((req, res) => {
   });
 });
 
-// Must be registered last
 app.use(errorHandler);
 
 export default app;
