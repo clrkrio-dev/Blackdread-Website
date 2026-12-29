@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Button from '../Button/Button';
 import LogoMark from '../LogoMark/LogoMark';
 import ProductVisual from '../ProductVisual/ProductVisual';
@@ -6,7 +6,10 @@ import { BRAND, FREE_SHIP } from '../../data/site';
 import { PRODUCTS, getProduct } from '../../data/products';
 import { peso } from '../../utils/format';
 import { useAuth } from '../../hooks/useAuth';
+import hoodieModelUrl from '../../assets/3d model/blkdrd_hoodie_hood_down.glb?url';
 import './LandingHero.css';
+
+const GlbViewer = lazy(() => import('../GlbViewer/GlbViewer'));
 
 const STARTS_AT = Math.min(...PRODUCTS.map((p) => p.price));
 const HOODIE = getProduct('hood-blk');
@@ -52,6 +55,7 @@ export default function LandingHero() {
     : { label: 'Create account', to: '/register' };
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [heroModelFailed, setHeroModelFailed] = useState(false);
   const [reduceMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
@@ -161,7 +165,20 @@ export default function LandingHero() {
                   <LogoMark variant="full" className="landing-mark" />
                 ) : (
                   <div className="landing-slide-stage">
-                    <ProductVisual product={HOODIE} />
+                    {heroModelFailed ? (
+                      <ProductVisual product={HOODIE} />
+                    ) : (
+                      <Suspense fallback={<ProductVisual product={HOODIE} />}>
+                        <GlbViewer
+                          src={hoodieModelUrl}
+                          view="spin"
+                          paused={!isActive}
+                          zoomable={false}
+                          label="Dread Hoodie 3D model. Drag to rotate."
+                          onError={() => setHeroModelFailed(true)}
+                        />
+                      </Suspense>
+                    )}
                   </div>
                 )}
               </div>

@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { CartProvider } from './context/CartProvider';
 import { AuthProvider } from './context/AuthProvider';
-import SvgDefs from './components/SvgDefs/SvgDefs';
 import Landing from './pages/landing/Landing';
 import ShopPage from './pages/landing/Shop';
 import DetailsPage from './pages/landing/Details';
@@ -16,6 +15,7 @@ import CustomerShop from './pages/customer/CustomerShop';
 import CustomerCategories from './pages/customer/CustomerCategories';
 import CustomerWishlist from './pages/customer/CustomerWishlist';
 import CustomerCart from './pages/customer/CustomerCart';
+import CustomerProduct from './pages/customer/CustomerProduct';
 import AdminDashboard from './pages/dashboard/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
@@ -43,7 +43,6 @@ export default function App() {
   return (
     <CartProvider>
       <AuthProvider>
-        <SvgDefs />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Landing />} />
@@ -62,6 +61,7 @@ export default function App() {
             <Route path="/dashboard/customer/categories" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerCategories /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/wishlist" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerWishlist /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/cart" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerCart /></ProtectedRoute>)} />
+            <Route path="/dashboard/customer/product/:slug" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProduct /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/orders" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerOrders /></ProtectedRoute>)} />
             <Route path="/dashboard/customer/profile" element={(<ProtectedRoute roles={['CUSTOMER']}><CustomerProfile /></ProtectedRoute>)} />
 

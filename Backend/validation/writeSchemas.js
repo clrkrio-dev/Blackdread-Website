@@ -89,6 +89,7 @@ export const orderCreateSchema = z.object({
   postalCode: z.string().trim().min(1, "Postal code is required").max(20),
   country: z.string().trim().max(80).optional(),
   notes: z.string().trim().max(500).nullish(),
+  discountCode: z.string().trim().max(40).optional(),
 });
 
 export const paymentCreateSchema = z.object({

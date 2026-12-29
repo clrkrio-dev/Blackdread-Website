@@ -75,7 +75,7 @@ export default function Shop({ embedded = false }) {
       {embedded && <p className="mono sec-meta" style={{ marginBottom: '1rem' }}>{visible.length} pieces / Drop 01</p>}
       <div className="grid">
         {visible.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} productPathBase={embedded ? '/dashboard/customer/product' : '/product'} />
         ))}
       </div>
       {visible.length === 0 && <p className="mono dim" style={{ marginTop: '1rem' }}>No products match your search.</p>}

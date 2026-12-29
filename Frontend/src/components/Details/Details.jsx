@@ -1,4 +1,5 @@
 import { SPECS } from '../../data/site';
+import ProductViewer from '../ProductViewer/ProductViewer';
 import './Details.css';
 
 export default function Details() {
@@ -7,6 +8,9 @@ export default function Details() {
       <div className="wrap">
         <div className="sec-head">
           <h2 className="h-xl fuzz">Details</h2>
+        </div>
+        <div style={{ marginTop: '1.5rem' }}>
+          <ProductViewer />
         </div>
         <div className="specs">
           {SPECS.map((spec) => (

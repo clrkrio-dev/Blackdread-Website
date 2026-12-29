@@ -34,6 +34,7 @@
 .landing-mark { width: 100%; max-width: 720px; margin-left: auto; aspect-ratio: var(--logo-ratio); }
 .landing-mark-letters { aspect-ratio: var(--let-ratio); }
 .landing-slide-stage {
+  position: relative;
   aspect-ratio: 4 / 5; max-height: 540px; width: min(100%, 460px); margin-left: auto;
   display: grid; place-items: center; overflow: hidden;
   background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi) 0%, #1a1a1a 60%, var(--stage-lo) 100%);

@@ -118,7 +118,7 @@ export default function CustomerCategories() {
                 ) : (
                   <div style={{ display: 'grid', gap: '.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginTop: '1rem' }}>
                     {featured.map((p) => (
-                      <Link key={p.id} to={`/product/${p.id}`} style={{ textDecoration: 'none', color: 'inherit', border: '1px solid var(--line)', background: 'var(--bg)' }}>
+                      <Link key={p.id} to={`/dashboard/customer/product/${p.id}`} style={{ textDecoration: 'none', color: 'inherit', border: '1px solid var(--line)', background: 'var(--bg)' }}>
                         <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', background: '#111' }}>
                           <ProductVisual product={p} />
                         </div>

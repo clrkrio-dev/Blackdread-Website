@@ -10,18 +10,14 @@ import { peso } from '../../utils/format';
 import { SIZES } from '../../data/products';
 import '../../components/ProductCard/ProductCard.css';
 import '../../components/Shop/Shop.css';
-
-const COUPONS = {
-  BLACKDREAD: { percent: 10 },
-};
+import { itemKey } from '../../context/cartReducer';
 
 const SIZE_OPTIONS = (item) => (item.one ? ['One size'] : SIZES);
 
 export default function CustomerCart() {
-  const { items, subtotal, increment, decrement, remove, addItem } = useCart();
+  const { items, subtotal, discountAmount, coupon, applyCoupon, increment, decrement, remove, addItem, openBag } = useCart();
   const { user } = useAuth();
   const [couponInput, setCouponInput] = useState('');
-  const [applied, setApplied] = useState(null);
   const [couponMsg, setCouponMsg] = useState('');
   const [ship, setShip] = useState({ threshold: 3500, fee: 150 });
 
@@ -49,33 +45,31 @@ export default function CustomerCart() {
     return map;
   }, [items]);
 
-  const applyCoupon = () => {
-    const code = couponInput.trim().toUpperCase();
-    if (!code) return;
-    if (COUPONS[code]) {
-      setApplied({ code, percent: COUPONS[code].percent });
-      setCouponMsg(`Code ${code} applied — ${COUPONS[code].percent}% off.`);
-    } else {
-      setApplied(null);
-      setCouponMsg('Unknown code. Try BLACKDREAD.');
-    }
+  const onApplyCoupon = () => {
+    setCouponMsg(applyCoupon(couponInput));
   };
 
-  const discount = applied ? Math.round(subtotal * (applied.percent / 100) * 100) / 100 : 0;
+  const discount = discountAmount;
   const remainingToFreeShip = Math.max(0, ship.threshold - subtotal);
   const shippingFee = items.length === 0 || remainingToFreeShip <= 0 ? 0 : ship.fee;
   const total = subtotal - discount + shippingFee;
 
+  const replaceLine = (item, nextProduct, nextSize) => {
+    const qty = item.qty;
+    const key = itemKey(nextProduct.id || item.id, nextSize);
+    remove(item.key);
+    addItem(nextProduct, nextSize, { silent: true });
+    for (let i = 1; i < qty; i += 1) increment(key);
+  };
+
   const changeSize = (item, nextSize) => {
     if (nextSize === item.size || nextSize === 'One size') return;
-    remove(item.key);
-    addItem({ ...item, one: nextSize === 'One size' }, nextSize);
+    replaceLine(item, { ...item, one: nextSize === 'One size' }, nextSize);
   };
 
   const changeColor = (item, nextColor) => {
     if (!nextColor || nextColor === (item.cname || 'Standard')) return;
-    remove(item.key);
-    addItem({ ...item, cname: nextColor }, item.size);
+    replaceLine(item, { ...item, cname: nextColor }, item.size);
   };
 
   return (
@@ -111,7 +105,7 @@ export default function CustomerCart() {
                         <ProductVisual product={item} />
                       </div>
                       <div>
-                        <h3 className="pname" style={{ margin: 0 }}>{item.name}</h3>
+                        <h3 className="pname" style={{ margin: 0 }}><Link to={`/dashboard/customer/product/${item.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{item.name}</Link></h3>
                         <p className="mono dim" style={{ margin: '.3rem 0 0', fontSize: '.72rem' }}>Color: {item.cname || 'Standard'}</p>
                       </div>
                     </div>
@@ -167,18 +161,18 @@ export default function CustomerCart() {
                   Coupon code
                   <input value={couponInput} onChange={(e) => setCouponInput(e.target.value)} placeholder="e.g. BLACKDREAD" />
                 </label>
-                <button type="button" className="admin-action-btn" onClick={applyCoupon}>Apply</button>
+                <button type="button" className="admin-action-btn" onClick={onApplyCoupon}>Apply</button>
               </div>
             </div>
             {couponMsg && <p className="admin-note" style={{ marginTop: '1rem' }}>{couponMsg}</p>}
-            {applied && <p className="admin-note admin-note-ok" style={{ marginTop: '0.5rem' }}>Applied: {applied.code}</p>}
+            {coupon && <p className="admin-note admin-note-ok" style={{ marginTop: '0.5rem' }}>Applied: {coupon.code}</p>}
             <div style={{ marginTop: '1rem' }}>
               <div className="sub" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
                 <span className="mono dim">Subtotal</span>
                 <strong>{peso(subtotal)}</strong>
               </div>
               <div className="sub" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
-                <span className="mono dim">Discount {applied ? `(${applied.percent}%)` : ''}</span>
+                <span className="mono dim">Discount {coupon ? `(${coupon.percent}%)` : ''}</span>
                 <span>{discount > 0 ? `-${peso(discount)}` : '—'}</span>
               </div>
               <div className="sub" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
@@ -189,7 +183,15 @@ export default function CustomerCart() {
                 <span>Total</span>
                 <strong>{peso(total)}</strong>
               </div>
-              {!user && <p className="mono dim" style={{ marginTop: '.75rem', fontSize: '.72rem' }}>Log in to place your order.</p>}
+              {user ? (
+                <button type="button" className="admin-action-btn" onClick={openBag} style={{ marginTop: '1rem' }}>
+                  Checkout
+                </button>
+              ) : (
+                <p className="mono dim" style={{ marginTop: '.75rem', fontSize: '.72rem' }}>
+                  Log in to place your order. <Link to="/login">Log in →</Link>
+                </p>
+              )}
             </div>
           </div>
         </>

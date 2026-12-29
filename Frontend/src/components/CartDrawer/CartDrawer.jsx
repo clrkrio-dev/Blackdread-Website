@@ -12,7 +12,7 @@ import { createOrder, createOrderPayment } from '../../services/orders';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
-  const { items, subtotal, isOpen, closeBag, clearBag, remove } = useCart();
+  const { items, subtotal, discountAmount, coupon, applyCoupon, isOpen, closeBag, clearBag, remove } = useCart();
   const { user } = useAuth();
   const drawerRef = useRef(null);
   const closeRef = useRef(null);
@@ -98,6 +98,7 @@ export default function CartDrawer() {
         province: address.province.trim(),
         postalCode: address.postalCode.trim(),
         country: 'Philippines',
+        discountCode: coupon?.code,
       });
 
       try {
@@ -143,7 +144,7 @@ export default function CartDrawer() {
       : 'Free shipping unlocked';
   const progress = Math.min(100, (subtotal / Math.max(1, storeFees.threshold)) * 100);
   const shippingFee = !hasItems || remaining === 0 ? 0 : storeFees.fee;
-  const grandTotal = subtotal + shippingFee;
+  const grandTotal = subtotal - discountAmount + shippingFee;
 
   return (
     <>
@@ -183,6 +184,12 @@ export default function CartDrawer() {
                 <span className="mono dim">Subtotal</span>
                 <strong>{peso(subtotal)}</strong>
               </div>
+              {coupon && (
+                <div className="sub">
+                  <span className="mono dim">Discount ({coupon.percent}%)</span>
+                  <span>-{peso(discountAmount)}</span>
+                </div>
+              )}
               <div className="sub">
                 <span className="mono dim">Shipping</span>
                 <span>{shippingFee === 0 ? 'Free' : peso(shippingFee)}</span>
@@ -216,11 +223,11 @@ export default function CartDrawer() {
                   </div>
                   <label className="checkout-field"><span className="mono">Province *</span><input required value={address.province} onChange={setField('province')} /></label>
                   <label className="checkout-field"><span className="mono">Discount code</span>
-                    <input value={discountCode} onChange={(e) => { setDiscountCode(e.target.value); setDiscountMsg(''); }} placeholder="Enter code" />
+                    <input value={discountCode} onChange={(e) => { setDiscountCode(e.target.value); setDiscountMsg(''); }} onBlur={(e) => setDiscountMsg(applyCoupon(e.target.value))} placeholder="Enter code" />
                   </label>
-                  {discountCode.trim() && (
+                  {(discountMsg || coupon) && (
                     <p className="mono dim" style={{ fontSize: '.72rem' }}>
-                      {discountMsg || 'Discount codes are not active for this drop yet.'}
+                      {discountMsg || `Applied: ${coupon.code} — ${coupon.percent}% off.`}
                     </p>
                   )}
                   <label className="checkout-field"><span className="mono">Payment</span>
@@ -251,7 +258,7 @@ export default function CartDrawer() {
             ) : (
               <>
                 <p>Your bag is empty.</p>
-                <Button to="/shop" variant="ghost" onClick={closeBag}>
+                <Button to={user?.role === 'CUSTOMER' ? '/dashboard/customer/shop' : '/shop'} variant="ghost" onClick={closeBag}>
                   Browse Drop 01
                 </Button>
               </>

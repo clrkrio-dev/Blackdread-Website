@@ -6,8 +6,6 @@
   background: radial-gradient(110% 80% at 50% 26%, var(--stage-hi) 0%, #1a1a1a 60%, var(--stage-lo) 100%);
   border: 1px solid var(--line);
 }
-.landing-cat-tile:hover .garment, .landing-cat-tile:focus-visible .garment { transform: translateY(-6px) scale(1.025); }
-.landing-cat-tile .garment { transition: transform .3s; }
 .landing-cat-row { display: flex; align-items: baseline; gap: 10px; }
 .landing-cat-name {
   font-family: var(--font-display); font-stretch: 62%; font-weight: 900; text-transform: uppercase;

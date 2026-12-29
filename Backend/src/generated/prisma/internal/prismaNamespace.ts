@@ -1644,6 +1644,8 @@ export const OrderScalarFieldEnum = {
   status: 'status',
   subtotal: 'subtotal',
   shippingFee: 'shippingFee',
+  discount: 'discount',
+  discountCode: 'discountCode',
   total: 'total',
   currency: 'currency',
   recipient: 'recipient',

@@ -5,6 +5,10 @@ import { getSettingValue } from "./settings.service.js";
 
 const num = (v) => (v === null || v === undefined ? 0 : Number(v));
 
+const COUPONS = {
+  BLACKDREAD: 10,
+};
+
 function badRequest(message) {
   const error = new Error(message);
   error.statusCode = 400;
@@ -69,7 +73,18 @@ export async function createOrder(userId, data) {
     const shippingFee = subtotal.gte(threshold)
       ? new Prisma.Decimal(0)
       : new Prisma.Decimal(fee);
-    const total = subtotal.add(shippingFee);
+
+    const code = (data.discountCode || "").trim().toUpperCase();
+    let discount = new Prisma.Decimal(0);
+    let discountCode = null;
+    if (code) {
+      const percent = COUPONS[code];
+      if (!percent) throw badRequest(`Unknown discount code "${code}".`);
+      discount = subtotal.mul(percent).div(100).toDecimalPlaces(2);
+      discountCode = code;
+    }
+
+    const total = subtotal.minus(discount).add(shippingFee);
 
     const order = await tx.order.create({
       data: {
@@ -78,6 +93,8 @@ export async function createOrder(userId, data) {
         status: "PENDING_PAYMENT",
         subtotal,
         shippingFee,
+        discount,
+        discountCode,
         total,
         currency,
         recipient: data.recipient,
@@ -119,6 +136,8 @@ export async function createOrder(userId, data) {
       ...order,
       subtotal: num(order.subtotal),
       shippingFee: num(order.shippingFee),
+      discount: num(order.discount),
+      discountCode: order.discountCode,
       total: num(order.total),
     };
   });
@@ -134,6 +153,8 @@ export async function getMyOrders(userId) {
     ...o,
     subtotal: num(o.subtotal),
     shippingFee: num(o.shippingFee),
+    discount: num(o.discount),
+    discountCode: o.discountCode,
     total: num(o.total),
     payments: (o.payments || []).map((p) => ({ ...p, amount: num(p.amount) })),
   }));

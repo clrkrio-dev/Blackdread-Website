@@ -56,7 +56,7 @@ export async function getOrders({ page = 1, limit = 100, status }) {
   ]);
 
   return {
-    orders: orders.map((o) => ({ ...o, total: num(o.total), subtotal: num(o.subtotal), shippingFee: num(o.shippingFee) })),
+    orders: orders.map((o) => ({ ...o, total: num(o.total), subtotal: num(o.subtotal), shippingFee: num(o.shippingFee), discount: num(o.discount), discountCode: o.discountCode })),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
   };
 }

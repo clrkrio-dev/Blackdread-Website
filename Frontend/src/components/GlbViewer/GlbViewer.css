@@ -1,0 +1,3 @@
+.glb-wrap { position: absolute; inset: 0; }
+.glb-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.glb-canvas:active { cursor: grabbing; }

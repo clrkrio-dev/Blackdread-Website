@@ -67,12 +67,12 @@ export default function CustomerWishlist() {
             const inStock = stockMap[p.id] !== false;
             return (
               <article key={p.id} className="card" style={{ border: '1px solid var(--line)', background: 'var(--panel)' }}>
-                <Link className="stage" to={`/product/${p.id}`} aria-label={`View ${p.name}`} style={{ display: 'block' }}>
+                <Link className="stage" to={`/dashboard/customer/product/${p.id}`} aria-label={`View ${p.name}`} style={{ display: 'block' }}>
                   <ProductVisual product={p} />
                 </Link>
                 <div className="info">
                   <div className="row">
-                    <h3 className="pname"><Link to={`/product/${p.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{p.name}</Link></h3>
+                    <h3 className="pname"><Link to={`/dashboard/customer/product/${p.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{p.name}</Link></h3>
                     <p className="price">{peso(p.price)}</p>
                   </div>
                   <p className="mono meta">{p.cname || p.cat}</p>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import PageShell from '../../components/PageShell/PageShell';
-import ProductVisual from '../../components/ProductVisual/ProductVisual';
+import ProductViewer from '../../components/ProductViewer/ProductViewer';
 import Button from '../../components/Button/Button';
 import SizePicker from '../../components/SizePicker/SizePicker';
 import { useCart } from '../../hooks/useCart';
@@ -12,7 +12,7 @@ import { readWishlist, toggleWishlist } from '../../utils/wishlist';
 
 const ONE_SIZE = 'One size';
 
-export default function ProductDetailsPage() {
+export default function ProductDetailsPage({ bare = false }) {
   const { slug } = useParams();
   const { addItem } = useCart();
   const [product, setProduct] = useState(null);
@@ -36,26 +36,31 @@ export default function ProductDetailsPage() {
   }, [slug]);
 
   if (loading) {
-    return <PageShell><section className="sec"><div className="wrap"><p className="mono dim">Loading product...</p></div></section></PageShell>;
+    const node = <section className="sec"><div className="wrap"><p className="mono dim">Loading product...</p></div></section>;
+    return bare ? node : <PageShell>{node}</PageShell>;
   }
   if (!product) {
-    return <PageShell><section className="sec"><div className="wrap"><p className="mono dim">Product not found.</p></div></section></PageShell>;
+    const node = <section className="sec"><div className="wrap"><p className="mono dim">Product not found.</p></div></section>;
+    return bare ? node : <PageShell>{node}</PageShell>;
   }
 
   const sizes = product.one ? [ONE_SIZE] : SIZES;
+  const handleViewerSelect = (next) => {
+    setProduct(next);
+    setSize(next.one ? ONE_SIZE : null);
+    setNeedSize(false);
+    setSaved(readWishlist().some((x) => x.id === next.id));
+  };
   const addToBag = () => {
     if (product.inStock === false) return;
     if (!size) { setNeedSize(true); return; }
     addItem(product, size);
   };
 
-  return (
-    <PageShell>
+  const content = (
       <section className="sec">
         <div className="wrap" style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', alignItems: 'start' }}>
-          <div style={{ border: '1px solid var(--line)', background: 'var(--panel)', padding: '1rem' }}>
-            <ProductVisual product={product} />
-          </div>
+          <ProductViewer product={product} showCopy={false} onProductChange={handleViewerSelect} />
           <div>
             <p className="mono dim" style={{ marginBottom: '.5rem' }}>{product.cat} / {product.cname}</p>
             <h1 className="h-xl" style={{ marginBottom: '.75rem' }}>{product.name}</h1>
@@ -103,6 +108,7 @@ export default function ProductDetailsPage() {
           </div>
         </div>
       </section>
-    </PageShell>
   );
+
+  return bare ? content : <PageShell>{content}</PageShell>;
 }

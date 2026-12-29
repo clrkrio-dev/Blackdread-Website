@@ -11,7 +11,7 @@ import './ProductCard.css';
 
 const ONE_SIZE = 'One size';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, productPathBase = '/product' }) {
   const { addItem } = useCart();
   const sizes = product.one ? [ONE_SIZE] : SIZES;
 
@@ -42,14 +42,14 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="card">
-      <Link className="stage" to={`/product/${product.id}`} aria-label={`View ${product.name}`}>
+      <Link className="stage" to={`${productPathBase}/${product.id}`} aria-label={`View ${product.name}`}>
         <ProductVisual product={product} />
         {product.flag && <span className="flag">{product.flag}</span>}
       </Link>
 
       <div className="info">
         <div className="row">
-          <h3 className="pname"><Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link></h3>
+          <h3 className="pname"><Link to={`${productPathBase}/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link></h3>
           <p className="price">{peso(product.price)}</p>
         </div>
         <p className="mono meta">
